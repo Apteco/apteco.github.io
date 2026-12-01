@@ -6,15 +6,15 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>9. Creating Cubes &mdash; py-apteco 0.8.2 documentation</title>
+  <title>9. Creating Cubes &mdash; py-apteco 0.9.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=f0e53977" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=dbee5847"></script>
+      <script src="../_static/documentation_options.js?v=39bb1c6d"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/js/theme.js"></script>
@@ -108,9 +108,9 @@ and how to control what data is included in them.</p>
 <p>We can use the <a class="reference internal" href="../reference/topics/tables.html#cube" title="cube"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cube()</span></code></a> method on a table
 to create a cube analysing records from that table.
 We pass it a list of the FastStats variables we want to use as cube dimensions:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">occupation</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;Occupation&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">income</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;Income&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">gender</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;Gender&quot;</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">occupation</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"Occupation"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">income</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"Income"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">gender</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"Gender"</span><span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">cube</span> <span class="o">=</span> <span class="n">people</span><span class="o">.</span><span class="n">cube</span><span class="p">([</span><span class="n">occupation</span><span class="p">,</span> <span class="n">income</span><span class="p">,</span> <span class="n">gender</span><span class="p">])</span>
 </pre></div>
 </div>
@@ -139,36 +139,36 @@ using the <code class="xref py py-meth docutils literal notranslate"><span class
 <p>The DataFrame uses a <a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.MultiIndex.html">MultiIndex</a>,
 with each dimension as a different level in the index:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">df</span><span class="o">.</span><span class="n">index</span>
-<span class="go">MultiIndex([(&#39;Manual Worker&#39;,    &#39;&lt;£10k&#39;,  &#39;Female&#39;),</span>
-<span class="go">        (&#39;Manual Worker&#39;,    &#39;&lt;£10k&#39;,    &#39;Male&#39;),</span>
-<span class="go">        (&#39;Manual Worker&#39;,    &#39;&lt;£10k&#39;, &#39;Unknown&#39;),</span>
-<span class="go">        (&#39;Manual Worker&#39;,  &#39;£10-20k&#39;,  &#39;Female&#39;),</span>
-<span class="go">        (&#39;Manual Worker&#39;,  &#39;£10-20k&#39;,    &#39;Male&#39;),</span>
-<span class="go">        (&#39;Manual Worker&#39;,  &#39;£10-20k&#39;, &#39;Unknown&#39;),</span>
-<span class="go">        (&#39;Manual Worker&#39;,  &#39;£20-30k&#39;,  &#39;Female&#39;),</span>
-<span class="go">        (&#39;Manual Worker&#39;,  &#39;£20-30k&#39;,    &#39;Male&#39;),</span>
-<span class="go">        (&#39;Manual Worker&#39;,  &#39;£20-30k&#39;, &#39;Unknown&#39;),</span>
-<span class="go">        (&#39;Manual Worker&#39;,  &#39;£30-40k&#39;,  &#39;Female&#39;),</span>
+<span class="go">MultiIndex([('Manual Worker',    '&lt;£10k',  'Female'),</span>
+<span class="go">        ('Manual Worker',    '&lt;£10k',    'Male'),</span>
+<span class="go">        ('Manual Worker',    '&lt;£10k', 'Unknown'),</span>
+<span class="go">        ('Manual Worker',  '£10-20k',  'Female'),</span>
+<span class="go">        ('Manual Worker',  '£10-20k',    'Male'),</span>
+<span class="go">        ('Manual Worker',  '£10-20k', 'Unknown'),</span>
+<span class="go">        ('Manual Worker',  '£20-30k',  'Female'),</span>
+<span class="go">        ('Manual Worker',  '£20-30k',    'Male'),</span>
+<span class="go">        ('Manual Worker',  '£20-30k', 'Unknown'),</span>
+<span class="go">        ('Manual Worker',  '£30-40k',  'Female'),</span>
 <span class="go">        ...</span>
-<span class="go">        (      &#39;Retired&#39;,  &#39;£70-80k&#39;, &#39;Unknown&#39;),</span>
-<span class="go">        (      &#39;Retired&#39;,  &#39;£80-90k&#39;,  &#39;Female&#39;),</span>
-<span class="go">        (      &#39;Retired&#39;,  &#39;£80-90k&#39;,    &#39;Male&#39;),</span>
-<span class="go">        (      &#39;Retired&#39;,  &#39;£80-90k&#39;, &#39;Unknown&#39;),</span>
-<span class="go">        (      &#39;Retired&#39;, &#39;£90-100k&#39;,  &#39;Female&#39;),</span>
-<span class="go">        (      &#39;Retired&#39;, &#39;£90-100k&#39;,    &#39;Male&#39;),</span>
-<span class="go">        (      &#39;Retired&#39;, &#39;£90-100k&#39;, &#39;Unknown&#39;),</span>
-<span class="go">        (      &#39;Retired&#39;,   &#39;£100k+&#39;,  &#39;Female&#39;),</span>
-<span class="go">        (      &#39;Retired&#39;,   &#39;£100k+&#39;,    &#39;Male&#39;),</span>
-<span class="go">        (      &#39;Retired&#39;,   &#39;£100k+&#39;, &#39;Unknown&#39;)],</span>
-<span class="go">       names=[&#39;Occupation&#39;, &#39;Income&#39;, &#39;Gender&#39;], length=330)</span>
+<span class="go">        (      'Retired',  '£70-80k', 'Unknown'),</span>
+<span class="go">        (      'Retired',  '£80-90k',  'Female'),</span>
+<span class="go">        (      'Retired',  '£80-90k',    'Male'),</span>
+<span class="go">        (      'Retired',  '£80-90k', 'Unknown'),</span>
+<span class="go">        (      'Retired', '£90-100k',  'Female'),</span>
+<span class="go">        (      'Retired', '£90-100k',    'Male'),</span>
+<span class="go">        (      'Retired', '£90-100k', 'Unknown'),</span>
+<span class="go">        (      'Retired',   '£100k+',  'Female'),</span>
+<span class="go">        (      'Retired',   '£100k+',    'Male'),</span>
+<span class="go">        (      'Retired',   '£100k+', 'Unknown')],</span>
+<span class="go">       names=['Occupation', 'Income', 'Gender'], length=330)</span>
 </pre></div>
 </div>
 <p>The DataFrame has one column which is the default count measure,
 named after the entity it is counting.
 Since the data values represent a count, they are all integers:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">df</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
-<span class="go">&lt;class &#39;pandas.core.frame.DataFrame&#39;&gt;</span>
-<span class="go">MultiIndex: 330 entries, (&#39;Manual Worker&#39;, &#39;&lt;£10k&#39;, &#39;Female&#39;) to (&#39;Retired&#39;, &#39;£100k+&#39;, &#39;Unknown&#39;)</span>
+<span class="go">&lt;class 'pandas.core.frame.DataFrame'&gt;</span>
+<span class="go">MultiIndex: 330 entries, ('Manual Worker', '&lt;£10k', 'Female') to ('Retired', '£100k+', 'Unknown')</span>
 <span class="go">Data columns (total 1 columns):</span>
 <span class="go"> #   Column  Non-Null Count  Dtype</span>
 <span class="go">---  ------  --------------  -----</span>
@@ -210,8 +210,8 @@ and more similar to how a cube would be presented in FastStats:</p>
 <p>As well as Selector variables,
 you can also use banded Date or Datetime variables as cube dimensions.
 These bandings are accessible as attributes on the variable:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">dest</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Destination&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">booking_date</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Booking Date&quot;</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">dest</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Destination"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">booking_date</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Booking Date"</span><span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">booking_year_by_dest</span> <span class="o">=</span> <span class="n">bookings</span><span class="o">.</span><span class="n">cube</span><span class="p">([</span><span class="n">booking_date</span><span class="o">.</span><span class="n">year</span><span class="p">,</span> <span class="n">dest</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">year_dest_df</span> <span class="o">=</span> <span class="n">booking_year_by_dest</span><span class="o">.</span><span class="n">to_df</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">year_dest_df</span><span class="o">.</span><span class="n">unstack</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
@@ -242,7 +242,7 @@ These bandings are accessible as attributes on the variable:</p>
 <p>The supported bandings are: <code class="docutils literal notranslate"><span class="pre">year</span></code>, <code class="docutils literal notranslate"><span class="pre">quarter</span></code>, <code class="docutils literal notranslate"><span class="pre">month</span></code>, <code class="docutils literal notranslate"><span class="pre">day</span></code></p>
 <p>Banded Date variables use a <a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/user_guide/timeseries.html#periodindex-and-period-range">PeriodIndex</a>
 in the outputted Dataframe:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">travel_date</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Travel Date&quot;</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">travel_date</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Travel Date"</span><span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">travel_month_df</span> <span class="o">=</span> <span class="n">bookings</span><span class="o">.</span><span class="n">cube</span><span class="p">([</span><span class="n">travel_date</span><span class="o">.</span><span class="n">month</span><span class="p">])</span><span class="o">.</span><span class="n">to_df</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">travel_month_df</span>
 <span class="go">                     Bookings</span>
@@ -261,27 +261,27 @@ in the outputted Dataframe:</p>
 
 <span class="go">[84 rows x 1 columns]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">travel_month_df</span><span class="o">.</span><span class="n">index</span>
-<span class="go">PeriodIndex([&#39;2016-01&#39;, &#39;2016-02&#39;, &#39;2016-03&#39;, &#39;2016-04&#39;, &#39;2016-05&#39;, &#39;2016-06&#39;,</span>
-<span class="go">             &#39;2016-07&#39;, &#39;2016-08&#39;, &#39;2016-09&#39;, &#39;2016-10&#39;, &#39;2016-11&#39;, &#39;2016-12&#39;,</span>
-<span class="go">             &#39;2017-01&#39;, &#39;2017-02&#39;, &#39;2017-03&#39;, &#39;2017-04&#39;, &#39;2017-05&#39;, &#39;2017-06&#39;,</span>
-<span class="go">             &#39;2017-07&#39;, &#39;2017-08&#39;, &#39;2017-09&#39;, &#39;2017-10&#39;, &#39;2017-11&#39;, &#39;2017-12&#39;,</span>
-<span class="go">             &#39;2018-01&#39;, &#39;2018-02&#39;, &#39;2018-03&#39;, &#39;2018-04&#39;, &#39;2018-05&#39;, &#39;2018-06&#39;,</span>
-<span class="go">             &#39;2018-07&#39;, &#39;2018-08&#39;, &#39;2018-09&#39;, &#39;2018-10&#39;, &#39;2018-11&#39;, &#39;2018-12&#39;,</span>
-<span class="go">             &#39;2019-01&#39;, &#39;2019-02&#39;, &#39;2019-03&#39;, &#39;2019-04&#39;, &#39;2019-05&#39;, &#39;2019-06&#39;,</span>
-<span class="go">             &#39;2019-07&#39;, &#39;2019-08&#39;, &#39;2019-09&#39;, &#39;2019-10&#39;, &#39;2019-11&#39;, &#39;2019-12&#39;,</span>
-<span class="go">             &#39;2020-01&#39;, &#39;2020-02&#39;, &#39;2020-03&#39;, &#39;2020-04&#39;, &#39;2020-05&#39;, &#39;2020-06&#39;,</span>
-<span class="go">             &#39;2020-07&#39;, &#39;2020-08&#39;, &#39;2020-09&#39;, &#39;2020-10&#39;, &#39;2020-11&#39;, &#39;2020-12&#39;,</span>
-<span class="go">             &#39;2021-01&#39;, &#39;2021-02&#39;, &#39;2021-03&#39;, &#39;2021-04&#39;, &#39;2021-05&#39;, &#39;2021-06&#39;,</span>
-<span class="go">             &#39;2021-07&#39;, &#39;2021-08&#39;, &#39;2021-09&#39;, &#39;2021-10&#39;, &#39;2021-11&#39;, &#39;2021-12&#39;,</span>
-<span class="go">             &#39;2022-01&#39;, &#39;2022-02&#39;, &#39;2022-03&#39;, &#39;2022-04&#39;, &#39;2022-05&#39;, &#39;2022-06&#39;,</span>
-<span class="go">             &#39;2022-07&#39;, &#39;2022-08&#39;, &#39;2022-09&#39;, &#39;2022-10&#39;, &#39;2022-11&#39;, &#39;2022-12&#39;],</span>
-<span class="go">            dtype=&#39;period[M]&#39;, name=&#39;Travel Date (Month)&#39;, freq=&#39;M&#39;)</span>
+<span class="go">PeriodIndex(['2016-01', '2016-02', '2016-03', '2016-04', '2016-05', '2016-06',</span>
+<span class="go">             '2016-07', '2016-08', '2016-09', '2016-10', '2016-11', '2016-12',</span>
+<span class="go">             '2017-01', '2017-02', '2017-03', '2017-04', '2017-05', '2017-06',</span>
+<span class="go">             '2017-07', '2017-08', '2017-09', '2017-10', '2017-11', '2017-12',</span>
+<span class="go">             '2018-01', '2018-02', '2018-03', '2018-04', '2018-05', '2018-06',</span>
+<span class="go">             '2018-07', '2018-08', '2018-09', '2018-10', '2018-11', '2018-12',</span>
+<span class="go">             '2019-01', '2019-02', '2019-03', '2019-04', '2019-05', '2019-06',</span>
+<span class="go">             '2019-07', '2019-08', '2019-09', '2019-10', '2019-11', '2019-12',</span>
+<span class="go">             '2020-01', '2020-02', '2020-03', '2020-04', '2020-05', '2020-06',</span>
+<span class="go">             '2020-07', '2020-08', '2020-09', '2020-10', '2020-11', '2020-12',</span>
+<span class="go">             '2021-01', '2021-02', '2021-03', '2021-04', '2021-05', '2021-06',</span>
+<span class="go">             '2021-07', '2021-08', '2021-09', '2021-10', '2021-11', '2021-12',</span>
+<span class="go">             '2022-01', '2022-02', '2022-03', '2022-04', '2022-05', '2022-06',</span>
+<span class="go">             '2022-07', '2022-08', '2022-09', '2022-10', '2022-11', '2022-12'],</span>
+<span class="go">            dtype='period[M]', name='Travel Date (Month)', freq='M')</span>
 </pre></div>
 </div>
 <p>As in FastStats, you can also use variables from ‘related’ tables,
 that is, ancestor or descendant tables (including the direct parent and children):</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">region</span> <span class="o">=</span> <span class="n">households</span><span class="p">[</span><span class="s2">&quot;Region&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">continent</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Continent&quot;</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">region</span> <span class="o">=</span> <span class="n">households</span><span class="p">[</span><span class="s2">"Region"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">continent</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Continent"</span><span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">mixed_tables_cube</span> <span class="o">=</span> <span class="n">people</span><span class="o">.</span><span class="n">cube</span><span class="p">([</span><span class="n">region</span><span class="p">,</span> <span class="n">occupation</span><span class="p">,</span> <span class="n">continent</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">mixed_tables_cube</span><span class="o">.</span><span class="n">to_df</span><span class="p">()</span>
 <span class="go">                                           People</span>
@@ -343,16 +343,16 @@ the corresponding DataFrame index cannot be converted to a <code class="xref py 
 so will be left as a plain <code class="xref py py-class docutils literal notranslate"><span class="pre">Index</span></code>:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">booking_year_cube</span> <span class="o">=</span> <span class="n">bookings</span><span class="o">.</span><span class="n">cube</span><span class="p">([</span><span class="n">booking_date</span><span class="o">.</span><span class="n">year</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">booking_year_cube</span><span class="o">.</span><span class="n">to_df</span><span class="p">()</span><span class="o">.</span><span class="n">index</span>
-<span class="go">PeriodIndex([&#39;2016&#39;, &#39;2017&#39;, &#39;2018&#39;, &#39;2019&#39;, &#39;2020&#39;, &#39;2021&#39;], dtype=&#39;period[A-DEC]&#39;, name=&#39;Booking Date (Year)&#39;, freq=&#39;A-DEC&#39;)</span>
+<span class="go">PeriodIndex(['2016', '2017', '2018', '2019', '2020', '2021'], dtype='period[A-DEC]', name='Booking Date (Year)', freq='A-DEC')</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">booking_year_cube</span><span class="o">.</span><span class="n">to_df</span><span class="p">(</span><span class="n">unclassified</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">index</span>
-<span class="go">Index([&#39;Unclassified&#39;, &#39;2016&#39;, &#39;2017&#39;, &#39;2018&#39;, &#39;2019&#39;, &#39;2020&#39;, &#39;2021&#39;], dtype=&#39;object&#39;, name=&#39;Booking Date (Year)&#39;)</span>
+<span class="go">Index(['Unclassified', '2016', '2017', '2018', '2019', '2020', '2021'], dtype='object', name='Booking Date (Year)')</span>
 </pre></div>
 </div>
 <p>To stop the index being automatically converted to a <code class="xref py py-class docutils literal notranslate"><span class="pre">PeriodIndex</span></code>
 even when these extra values <em>aren’t</em> included,
 set the <code class="docutils literal notranslate"><span class="pre">convert_index</span></code> argument to <code class="xref py py-const docutils literal notranslate"><span class="pre">False</span></code>:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">booking_year_cube</span><span class="o">.</span><span class="n">to_df</span><span class="p">(</span><span class="n">convert_index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">index</span>
-<span class="go">Index([&#39;2016&#39;, &#39;2017&#39;, &#39;2018&#39;, &#39;2019&#39;, &#39;2020&#39;, &#39;2021&#39;], dtype=&#39;object&#39;, name=&#39;Booking Date (Year)&#39;)</span>
+<span class="go">Index(['2016', '2017', '2018', '2019', '2020', '2021'], dtype='object', name='Booking Date (Year)')</span>
 </pre></div>
 </div>
 </section>
@@ -360,7 +360,7 @@ set the <code class="docutils literal notranslate"><span class="pre">convert_ind
 <h2>Applying a selection<a class="headerlink" href="#applying-a-selection" title="Link to this heading"></a></h2>
 <p>You can filter the records used in the analysis for the cube
 by applying a selection to it using the <cite>selection</cite> parameter:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">student</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;Occupation&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;4&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">student</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"Occupation"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"4"</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">student_cube</span> <span class="o">=</span> <span class="n">people</span><span class="o">.</span><span class="n">cube</span><span class="p">([</span><span class="n">occupation</span><span class="p">,</span> <span class="n">region</span><span class="p">,</span> <span class="n">continent</span><span class="p">],</span> <span class="n">selection</span><span class="o">=</span><span class="n">student</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">student_cube</span><span class="o">.</span><span class="n">to_df</span><span class="p">()</span>
 <span class="go">                                           People</span>
@@ -409,7 +409,7 @@ the table for the data grid is automatically set as the selection’s table.</p>
 <h2>Applying a selection from a different table<a class="headerlink" href="#applying-a-selection-from-a-different-table" title="Link to this heading"></a></h2>
 <p>Just as in FastStats, you can apply a selection based on a table
 different from the one used in your cube:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">scotland</span> <span class="o">=</span> <span class="n">region</span> <span class="o">==</span> <span class="s2">&quot;10&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">scotland</span> <span class="o">=</span> <span class="n">region</span> <span class="o">==</span> <span class="s2">"10"</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">scotland_cube</span> <span class="o">=</span> <span class="n">people</span><span class="o">.</span><span class="n">cube</span><span class="p">([</span><span class="n">occupation</span><span class="p">,</span> <span class="n">region</span><span class="p">,</span> <span class="n">continent</span><span class="p">],</span> <span class="n">selection</span><span class="o">=</span><span class="n">scotland</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">scotland_cube</span><span class="o">.</span><span class="n">to_df</span><span class="p">()</span>
 <span class="go">                                           People</span>
@@ -498,8 +498,8 @@ you will now need to include that explicitly in the measures list)</em></p>
 <p>You can also add variable statistics
 which can be imported from the <code class="xref py py-mod docutils literal notranslate"><span class="pre">apteco.statistics</span></code> module:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">apteco.statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sum</span><span class="p">,</span> <span class="n">Mean</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">cost</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Cost&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">profit</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Profit&quot;</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cost</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Cost"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">profit</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Profit"</span><span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">finance_cube</span> <span class="o">=</span> <span class="n">bookings</span><span class="o">.</span><span class="n">cube</span><span class="p">([</span><span class="n">dest</span><span class="p">,</span> <span class="n">gender</span><span class="p">],</span> <span class="n">measures</span><span class="o">=</span><span class="p">[</span><span class="n">Mean</span><span class="p">(</span><span class="n">cost</span><span class="p">),</span> <span class="n">Sum</span><span class="p">(</span><span class="n">profit</span><span class="p">)])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">finance_df</span> <span class="o">=</span> <span class="n">finance_cube</span><span class="o">.</span><span class="n">to_df</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">finance_df</span><span class="o">.</span><span class="n">unstack</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>

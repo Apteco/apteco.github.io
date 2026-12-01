@@ -6,15 +6,15 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Selections &mdash; py-apteco 0.8.2 documentation</title>
+  <title>Selections &mdash; py-apteco 0.9.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=f0e53977" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=dbee5847"></script>
+      <script src="../../_static/documentation_options.js?v=39bb1c6d"></script>
       <script src="../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/js/theme.js"></script>
@@ -118,13 +118,13 @@ and can be used in many different contexts.</p>
 <h2>Basic use<a class="headerlink" href="#basic-use" title="Link to this heading"></a></h2>
 <p>Setting up variables:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">dest</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Destination&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">trav</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Travel Date&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">cost</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Cost&quot;</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dest</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Destination"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">trav</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Travel Date"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cost</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Cost"</span><span class="p">]</span>
 </pre></div>
 </div>
 <p>Creating a selection:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sweden</span> <span class="o">=</span> <span class="n">dest</span> <span class="o">==</span> <span class="s2">&quot;29&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sweden</span> <span class="o">=</span> <span class="n">dest</span> <span class="o">==</span> <span class="s2">"29"</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">at_least_2k</span> <span class="o">=</span> <span class="n">cost</span> <span class="o">&gt;=</span> <span class="mi">2000</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">before_2020</span> <span class="o">=</span> <span class="n">trav</span> <span class="o">&lt;=</span> <span class="n">date</span><span class="p">(</span><span class="mi">2019</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">31</span><span class="p">)</span>
 </pre></div>
@@ -144,7 +144,7 @@ and can be used in many different contexts.</p>
 </pre></div>
 </div>
 <p>Taking sample:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">random_3_pct_sweden</span> <span class="o">=</span> <span class="n">sweden</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">frac</span><span class="o">=</span><span class="mf">0.03</span><span class="p">,</span> <span class="n">sample_type</span><span class="o">=</span><span class="s2">&quot;Random&quot;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">random_3_pct_sweden</span> <span class="o">=</span> <span class="n">sweden</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">frac</span><span class="o">=</span><span class="mf">0.03</span><span class="p">,</span> <span class="n">sample_type</span><span class="o">=</span><span class="s2">"Random"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Applying limit:</p>
@@ -158,7 +158,7 @@ and can be used in many different contexts.</p>
 <h3>Building a data grid or cube<a class="headerlink" href="#building-a-data-grid-or-cube" title="Link to this heading"></a></h3>
 <p>Selections can be used as the starting point
 for creating a data grid using records in that selection:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">urn</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Booking URN&quot;</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">urn</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Booking URN"</span><span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">sweden_datagrid</span> <span class="o">=</span> <span class="n">sweden</span><span class="o">.</span><span class="n">datagrid</span><span class="p">([</span><span class="n">urn</span><span class="p">,</span> <span class="n">dest</span><span class="p">,</span> <span class="n">trav</span><span class="p">,</span> <span class="n">cost</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">sweden_df</span> <span class="o">=</span> <span class="n">sweden_datagrid</span><span class="o">.</span><span class="n">to_df</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">sweden_df</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
@@ -171,11 +171,11 @@ for creating a data grid using records in that selection:</p>
 </pre></div>
 </div>
 <p>You can similarly create a cube:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">product</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Product&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">grade</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Grade&quot;</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">product</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Product"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">grade</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Grade"</span><span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">sweden_cube</span> <span class="o">=</span> <span class="n">sweden</span><span class="o">.</span><span class="n">cube</span><span class="p">([</span><span class="n">grade</span><span class="p">,</span> <span class="n">dest</span><span class="p">,</span> <span class="n">product</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">sweden_df</span> <span class="o">=</span> <span class="n">sweden_cube</span><span class="o">.</span><span class="n">to_df</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">sweden_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">&quot;Silver&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">unstack</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sweden_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"Silver"</span><span class="p">]</span><span class="o">.</span><span class="n">unstack</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="go">                        Bookings</span>
 <span class="go">Product       Accommodation Only Flight Only Package Holiday</span>
 <span class="go">Destination</span>
@@ -292,10 +292,10 @@ for each selector category.</p></li>
 <span class="sig-name descname"><span class="pre">datagrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">columns</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">table</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_rows</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#datagrid" title="Link to this definition"></a></dt>
 <dd><p>Build a data grid with this selection underlying it.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cols</span> <span class="o">=</span> <span class="p">(</span>
-<span class="go">        [people[var] for var in (&quot;Initial&quot;, &quot;Surname&quot;)]</span>
-<span class="go">        + [bookings[var] for var in (&quot;boDate&quot;, &quot;boCost&quot;, &quot;boDest&quot;)]</span>
+<span class="go">        [people[var] for var in ("Initial", "Surname")]</span>
+<span class="go">        + [bookings[var] for var in ("boDate", "boCost", "boDest")]</span>
 <span class="go">    )</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">northern</span> <span class="o">=</span> <span class="n">households</span><span class="p">[</span><span class="s2">&quot;Region&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="s2">&quot;01&quot;</span><span class="p">,</span> <span class="s2">&quot;02&quot;</span><span class="p">,</span> <span class="s2">&quot;13&quot;</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">northern</span> <span class="o">=</span> <span class="n">households</span><span class="p">[</span><span class="s2">"Region"</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"01"</span><span class="p">,</span> <span class="s2">"02"</span><span class="p">,</span> <span class="s2">"13"</span><span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">datagrid</span> <span class="o">=</span> <span class="n">bookings</span><span class="o">.</span><span class="n">datagrid</span><span class="p">(</span><span class="n">cols</span><span class="p">,</span> <span class="n">northern</span><span class="p">,</span> <span class="n">max_rows</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">datagrid</span><span class="o">.</span><span class="n">to_df</span><span class="p">()</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 <span class="go">  Initial   Surname Booking Date     Cost    Destination</span>
@@ -318,11 +318,11 @@ Refer to the <a class="reference internal" href="datagrid.html#datagrid-referenc
 <span class="sig-name descname"><span class="pre">cube</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dimensions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">measures</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">table</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cube" title="Link to this definition"></a></dt>
 <dd><p>Build a cube with this selection underlying it.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cube</span> <span class="o">=</span> <span class="n">bookings</span><span class="o">.</span><span class="n">cube</span><span class="p">(</span>
-<span class="go">        [people[&quot;Occupation&quot;], bookings[&quot;Product&quot;]],</span>
-<span class="go">        selection=(bookings[&quot;Cost&quot;] &gt; 200),</span>
+<span class="go">        [people["Occupation"], bookings["Product"]],</span>
+<span class="go">        selection=(bookings["Cost"] &gt; 200),</span>
 <span class="go">    )</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">df</span> <span class="o">=</span> <span class="n">cube</span><span class="o">.</span><span class="n">to_df</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">df</span><span class="o">.</span><span class="n">unstack</span><span class="p">()</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">df</span><span class="o">.</span><span class="n">unstack</span><span class="p">()</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">" "</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
 <span class="go">                    Bookings</span>
 <span class="go">Product         Accommodation  Flight Package</span>
 <span class="go">Occupation</span>

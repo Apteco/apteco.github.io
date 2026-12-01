@@ -6,15 +6,15 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>5. Specifying selection values &mdash; py-apteco 0.8.2 documentation</title>
+  <title>5. Specifying selection values &mdash; py-apteco 0.9.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=f0e53977" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=dbee5847"></script>
+      <script src="../_static/documentation_options.js?v=39bb1c6d"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/js/theme.js"></script>
@@ -110,7 +110,7 @@ other ways of specifying the values within selections.</p>
 But just as in the FastStats application,
 we can also choose what values we want to <em>exclude</em> instead.
 We do this using the Python ‘not equal’ operator <code class="docutils literal notranslate"><span class="pre">!=</span></code> :</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">uk_only</span> <span class="o">=</span> <span class="n">households</span><span class="p">[</span><span class="s2">&quot;Region&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">&quot;14&quot;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">uk_only</span> <span class="o">=</span> <span class="n">households</span><span class="p">[</span><span class="s2">"Region"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"14"</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">uk_only</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
 <span class="go">741572</span>
 </pre></div>
@@ -125,16 +125,16 @@ the <code class="docutils literal notranslate"><span class="pre">!=</span></code
 but with the <code class="xref py py-attr docutils literal notranslate"><span class="pre">include</span></code> flag set to <code class="xref py py-const docutils literal notranslate"><span class="pre">False</span></code>
 — to <em>exclude</em> the given value.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="n">uk_only</span><span class="p">)</span>
-<span class="go">&lt;class &#39;apteco.query.SelectorClause&#39;&gt;</span>
+<span class="go">&lt;class 'apteco.query.SelectorClause'&gt;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">uk_only</span><span class="o">.</span><span class="n">values</span>
-<span class="go">[&#39;14&#39;]</span>
+<span class="go">['14']</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">uk_only</span><span class="o">.</span><span class="n">include</span>
 <span class="go">False</span>
 </pre></div>
 </div>
 </div>
 <p>We can also specify multiple values to exclude:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">england</span> <span class="o">=</span> <span class="n">households</span><span class="p">[</span><span class="s2">&quot;Region&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="p">[</span><span class="s2">&quot;10&quot;</span><span class="p">,</span> <span class="s2">&quot;11&quot;</span><span class="p">,</span> <span class="s2">&quot;12&quot;</span><span class="p">,</span> <span class="s2">&quot;14&quot;</span><span class="p">]</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">england</span> <span class="o">=</span> <span class="n">households</span><span class="p">[</span><span class="s2">"Region"</span><span class="p">]</span> <span class="o">!=</span> <span class="p">[</span><span class="s2">"10"</span><span class="p">,</span> <span class="s2">"11"</span><span class="p">,</span> <span class="s2">"12"</span><span class="p">,</span> <span class="s2">"14"</span><span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">england</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
 <span class="go">627550</span>
 </pre></div>
@@ -150,10 +150,10 @@ some variables also allow you to choose a whole range of values
 using the Python operators <code class="docutils literal notranslate"><span class="pre">&lt;=</span></code> and <code class="docutils literal notranslate"><span class="pre">&gt;=</span></code> :</p>
 <section id="numeric-ranges">
 <h3>Numeric ranges<a class="headerlink" href="#numeric-ranges" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">at_least_2k</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Cost&quot;</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">2000</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">at_least_2k</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Cost"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">2000</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">at_least_2k</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
 <span class="go">53267</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">low_profit</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Profit&quot;</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">25</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">low_profit</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Profit"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">25</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">low_profit</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
 <span class="go">211328</span>
 </pre></div>
@@ -171,12 +171,12 @@ the other comparison operators only accept a single value.</p>
 <h3>Date &amp; DateTime ranges<a class="headerlink" href="#date-datetime-ranges" title="Link to this heading"></a></h3>
 <p>We can use comparison operators to create a selection with a range of dates or times:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span><span class="p">,</span> <span class="n">datetime</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">bookings_before_2019</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Booking Date&quot;</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">date</span><span class="p">(</span><span class="mi">2018</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">31</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">bookings_before_2019</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Booking Date"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">date</span><span class="p">(</span><span class="mi">2018</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">31</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">bookings_before_2019</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
 <span class="go">972439</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">web_visits</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">&quot;WebVisits&quot;</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">web_visits</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">"WebVisits"</span><span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">website_launch</span> <span class="o">=</span> <span class="n">datetime</span><span class="p">(</span><span class="mi">2019</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">36</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">visits_to_new_site</span> <span class="o">=</span> <span class="n">web_visits</span><span class="p">[</span><span class="s2">&quot;Web Visit Time&quot;</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">website_launch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">visits_to_new_site</span> <span class="o">=</span> <span class="n">web_visits</span><span class="p">[</span><span class="s2">"Web Visit Time"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">website_launch</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">visits_to_new_site</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
 <span class="go">133564</span>
 </pre></div>
@@ -186,7 +186,7 @@ the other comparison operators only accept a single value.</p>
 we can take advantage of functionality available for working with these.
 For example, using the popular <code class="xref py py-mod docutils literal notranslate"><span class="pre">dateutil</span></code> package:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">dateutil.relativedelta</span><span class="w"> </span><span class="kn">import</span> <span class="n">relativedelta</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">under_30</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;DOB&quot;</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">date</span><span class="o">.</span><span class="n">today</span><span class="p">()</span> <span class="o">-</span> <span class="n">relativedelta</span><span class="p">(</span><span class="n">years</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">under_30</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"DOB"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">date</span><span class="o">.</span><span class="n">today</span><span class="p">()</span> <span class="o">-</span> <span class="n">relativedelta</span><span class="p">(</span><span class="n">years</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">under_30</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
 <span class="go">207737</span>
 </pre></div>
@@ -196,7 +196,7 @@ For example, using the popular <code class="xref py py-mod docutils literal notr
 <h3>Text Ranges<a class="headerlink" href="#text-ranges" title="Link to this heading"></a></h3>
 <p>Using the comparison operators with a <strong>Text</strong> variable
 allows you to select values that are alphabetically earlier or later than a given value.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">second_half_of_alphabet</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;Surname&quot;</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="s2">&quot;N&quot;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">second_half_of_alphabet</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"Surname"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="s2">"N"</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">second_half_of_alphabet</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
 <span class="go">410954</span>
 </pre></div>
@@ -212,7 +212,7 @@ and allows all values above or below this (depending on the operator used).</p>
 <p>You <strong>cannot</strong> use two comparison operators at once,
 for example, to try to pick values bounded within a range on either side.
 So the following code <strong>will not</strong> have the desired effect:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">born_in_1990</span> <span class="o">=</span> <span class="n">date</span><span class="p">(</span><span class="mi">1990</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;DOB&quot;</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">date</span><span class="p">(</span><span class="mi">1990</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">31</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">born_in_1990</span> <span class="o">=</span> <span class="n">date</span><span class="p">(</span><span class="mi">1990</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"DOB"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">date</span><span class="p">(</span><span class="mi">1990</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">31</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>See the warning about <a class="reference internal" href="../reference/topics/variables.html#operator-chaining"><span class="std std-ref">Operator chaining</span></a>

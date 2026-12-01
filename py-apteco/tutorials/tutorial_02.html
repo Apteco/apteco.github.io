@@ -6,15 +6,15 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2. Accessing tables and variables &mdash; py-apteco 0.8.2 documentation</title>
+  <title>2. Accessing tables and variables &mdash; py-apteco 0.9.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=f0e53977" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=dbee5847"></script>
+      <script src="../_static/documentation_options.js?v=39bb1c6d"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/js/theme.js"></script>
@@ -106,7 +106,7 @@ on the <code class="xref py py-class docutils literal notranslate"><span class="
 This is a single object which provides both list-like and dict-like
 access to the <code class="xref py py-class docutils literal notranslate"><span class="pre">Table</span></code> objects representing the tables.</p>
 <p>You can retrieve a specific table using its name:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bookings</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">&quot;Bookings&quot;</span><span class="p">]</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bookings</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">"Bookings"</span><span class="p">]</span>
 </pre></div>
 </div>
 <p>You can loop through the tables:</p>
@@ -131,9 +131,9 @@ access to the <code class="xref py py-class docutils literal notranslate"><span 
 </div>
 <p>The <code class="xref py py-class docutils literal notranslate"><span class="pre">Table</span></code> objects have various attributes for the table’s metadata:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span>
-<span class="gp">... </span>    <span class="sa">f</span><span class="s2">&quot;There are </span><span class="si">{</span><span class="n">bookings</span><span class="o">.</span><span class="n">total_records</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">&quot;</span>
-<span class="gp">... </span>    <span class="sa">f</span><span class="s2">&quot; </span><span class="si">{</span><span class="n">bookings</span><span class="o">.</span><span class="n">plural</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span>
-<span class="gp">... </span>    <span class="sa">f</span><span class="s2">&quot; in the system.&quot;</span>
+<span class="gp">... </span>    <span class="sa">f</span><span class="s2">"There are </span><span class="si">{</span><span class="n">bookings</span><span class="o">.</span><span class="n">total_records</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span>
+<span class="gp">... </span>    <span class="sa">f</span><span class="s2">" </span><span class="si">{</span><span class="n">bookings</span><span class="o">.</span><span class="n">plural</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
+<span class="gp">... </span>    <span class="sa">f</span><span class="s2">" in the system."</span>
 <span class="gp">... </span><span class="p">)</span>
 <span class="go">There are 2,130,081 bookings in the system.</span>
 </pre></div>
@@ -149,19 +149,19 @@ of the <code class="xref py py-class docutils literal notranslate"><span class="
 <p>The FastStats system variables are similarly accessible
 through the <code class="xref py py-attr docutils literal notranslate"><span class="pre">variables</span></code> attribute on the <code class="xref py py-class docutils literal notranslate"><span class="pre">Session</span></code>.
 You can retrieve a variable using its name or description:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">occupation</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="s2">&quot;peOccu&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">cost</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="s2">&quot;Cost&quot;</span><span class="p">]</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">occupation</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="s2">"peOccu"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cost</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="s2">"Cost"</span><span class="p">]</span>
 </pre></div>
 </div>
 <p>Each <code class="xref py py-class docutils literal notranslate"><span class="pre">Table</span></code> also has a <code class="xref py py-attr docutils literal notranslate"><span class="pre">variables</span></code> attribute which works in the same way,
 providing access to the variables on that table:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">occupation</span> <span class="o">=</span> <span class="n">people</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="s2">&quot;peOccu&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">cost</span> <span class="o">=</span> <span class="n">bookings</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="s2">&quot;Cost&quot;</span><span class="p">]</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">occupation</span> <span class="o">=</span> <span class="n">people</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="s2">"peOccu"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cost</span> <span class="o">=</span> <span class="n">bookings</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="s2">"Cost"</span><span class="p">]</span>
 </pre></div>
 </div>
 <p>For convenience you can also just index into the <code class="xref py py-class docutils literal notranslate"><span class="pre">Table</span></code> object itself:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">occupation</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;peOccu&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">cost</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Cost&quot;</span><span class="p">]</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">occupation</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"peOccu"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cost</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Cost"</span><span class="p">]</span>
 </pre></div>
 </div>
 <p>As with <code class="xref py py-attr docutils literal notranslate"><span class="pre">tables</span></code> above,
@@ -171,7 +171,7 @@ providing access to the variables on that table:</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">bookings</span><span class="o">.</span><span class="n">variables</span><span class="p">)</span>
 <span class="go">14</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">bookings</span><span class="o">.</span><span class="n">variables</span><span class="p">:</span>
-<span class="gp">... </span>    <span class="k">if</span> <span class="n">var</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">&quot;Numeric&quot;</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="k">if</span> <span class="n">var</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"Numeric"</span><span class="p">:</span>
 <span class="gp">... </span>        <span class="nb">print</span><span class="p">(</span><span class="n">var</span><span class="o">.</span><span class="n">description</span><span class="p">)</span>
 <span class="gp">...</span>
 <span class="go">Cost</span>
@@ -180,11 +180,11 @@ providing access to the variables on that table:</p>
 </div>
 <p>The <a class="reference internal" href="../reference/topics/variables.html#Variable" title="Variable"><code class="xref py py-class docutils literal notranslate"><span class="pre">Variable</span></code></a> objects have attributes with metadata for the variable:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cost</span><span class="o">.</span><span class="n">type</span>
-<span class="go">&lt;VariableType.NUMERIC: &#39;Numeric&#39;&gt;</span>
+<span class="go">&lt;VariableType.NUMERIC: 'Numeric'&gt;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">cost</span><span class="o">.</span><span class="n">currency_symbol</span>
-<span class="go">&#39;£&#39;</span>
+<span class="go">'£'</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">occupation</span><span class="o">.</span><span class="n">type</span>
-<span class="go">&lt;VariableType.SELECTOR: &#39;Selector&#39;&gt;</span>
+<span class="go">&lt;VariableType.SELECTOR: 'Selector'&gt;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">occupation</span><span class="o">.</span><span class="n">num_codes</span>
 <span class="go">11</span>
 </pre></div>

@@ -6,15 +6,15 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tables &mdash; py-apteco 0.8.2 documentation</title>
+  <title>Tables &mdash; py-apteco 0.9.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=f0e53977" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=dbee5847"></script>
+      <script src="../../_static/documentation_options.js?v=39bb1c6d"></script>
       <script src="../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/js/theme.js"></script>
@@ -119,26 +119,26 @@ when you initialize a <code class="xref py py-class docutils literal notranslate
 <section id="basic-use">
 <h2>Basic use<a class="headerlink" href="#basic-use" title="Link to this heading"></a></h2>
 <p>Retrieving a table from a <code class="xref py py-class docutils literal notranslate"><span class="pre">Session</span></code> object:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bookings</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">&quot;Bookings&quot;</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bookings</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">"Bookings"</span><span class="p">]</span>
 </pre></div>
 </div>
 <p>Examining table metadata:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span>
-<span class="gp">... </span>    <span class="sa">f</span><span class="s2">&quot;There are </span><span class="si">{</span><span class="n">bookings</span><span class="o">.</span><span class="n">total_records</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">bookings</span><span class="o">.</span><span class="n">plural</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span>
-<span class="gp">... </span>    <span class="sa">f</span><span class="s2">&quot; in this system.&quot;</span>
+<span class="gp">... </span>    <span class="sa">f</span><span class="s2">"There are </span><span class="si">{</span><span class="n">bookings</span><span class="o">.</span><span class="n">total_records</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">bookings</span><span class="o">.</span><span class="n">plural</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
+<span class="gp">... </span>    <span class="sa">f</span><span class="s2">" in this system."</span>
 <span class="gp">... </span><span class="p">)</span>
 <span class="gp">...</span>
 <span class="go">There are 2,130,081 bookings in this system.</span>
 </pre></div>
 </div>
 <p>Accessing variables:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cost</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Cost&quot;</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cost</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Cost"</span><span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">bookings</span><span class="o">.</span><span class="n">variables</span><span class="p">)</span>
 <span class="go">14</span>
 </pre></div>
 </div>
 <p>Checking table relationships:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">households</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">&quot;Households&quot;</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">households</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">"Households"</span><span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">households</span><span class="o">.</span><span class="n">is_ancestor</span><span class="p">(</span><span class="n">bookings</span><span class="p">)</span>
 <span class="go">True</span>
 </pre></div>
@@ -150,11 +150,11 @@ when you initialize a <code class="xref py py-class docutils literal notranslate
 <h3>Changing the resolve table of a selection<a class="headerlink" href="#changing-the-resolve-table-of-a-selection" title="Link to this heading"></a></h3>
 <p>Using the <code class="docutils literal notranslate"><span class="pre">*</span></code> operator with a table object and a selection
 enables you to change the resolve table of the selection:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">people</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">&quot;People&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">usa</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Destination&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;38&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">people</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">"People"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">usa</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Destination"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"38"</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">been_to_usa</span> <span class="o">=</span> <span class="n">people</span> <span class="o">*</span> <span class="n">usa</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">been_to_usa</span><span class="o">.</span><span class="n">table_name</span>
-<span class="go">&#39;People&#39;</span>
+<span class="go">'People'</span>
 </pre></div>
 </div>
 </section>
@@ -163,10 +163,10 @@ enables you to change the resolve table of the selection:</p>
 <p>Table objects can be used as the starting point
 for creating a data grid using records from that table:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cols</span> <span class="o">=</span> <span class="p">(</span>
-<span class="go">        [people[var] for var in (&quot;peInit&quot;, &quot;peSName&quot;)]</span>
-<span class="go">        + [bookings[var] for var in (&quot;boDate&quot;, &quot;boCost&quot;, &quot;boDest&quot;)]</span>
+<span class="go">        [people[var] for var in ("peInit", "peSName")]</span>
+<span class="go">        + [bookings[var] for var in ("boDate", "boCost", "boDest")]</span>
 <span class="go">    )</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">northern</span> <span class="o">=</span> <span class="n">households</span><span class="p">[</span><span class="s2">&quot;Region&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="s2">&quot;01&quot;</span><span class="p">,</span> <span class="s2">&quot;02&quot;</span><span class="p">,</span> <span class="s2">&quot;13&quot;</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">northern</span> <span class="o">=</span> <span class="n">households</span><span class="p">[</span><span class="s2">"Region"</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"01"</span><span class="p">,</span> <span class="s2">"02"</span><span class="p">,</span> <span class="s2">"13"</span><span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">datagrid</span> <span class="o">=</span> <span class="n">bookings</span><span class="o">.</span><span class="n">datagrid</span><span class="p">(</span><span class="n">cols</span><span class="p">,</span> <span class="n">northern</span><span class="p">,</span> <span class="n">max_rows</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">datagrid</span><span class="o">.</span><span class="n">to_df</span><span class="p">()</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 <span class="go">  Initial   Surname Booking Date     Cost    Destination</span>
@@ -179,8 +179,8 @@ for creating a data grid using records from that table:</p>
 </div>
 <p>You can similarly create a cube:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cube</span> <span class="o">=</span> <span class="n">bookings</span><span class="o">.</span><span class="n">cube</span><span class="p">(</span>
-<span class="go">        [people[&quot;Occupation&quot;], bookings[&quot;Product&quot;]],</span>
-<span class="go">        selection=(bookings[&quot;Cost&quot;] &gt; 200),</span>
+<span class="go">        [people["Occupation"], bookings["Product"]],</span>
+<span class="go">        selection=(bookings["Cost"] &gt; 200),</span>
 <span class="go">    )</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">df</span> <span class="o">=</span> <span class="n">cube</span><span class="o">.</span><span class="n">to_df</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>
@@ -358,23 +358,23 @@ interface for accessing variables.</p>
 <p>Variables can be retrieved by indexing into this object
 (using the <code class="docutils literal notranslate"><span class="pre">[]</span></code> operator)
 with either the variable name or description:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cost</span> <span class="o">=</span> <span class="n">bookings</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="s2">&quot;Cost&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">destination</span> <span class="o">=</span> <span class="n">bookings</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="s2">&quot;boDest&quot;</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cost</span> <span class="o">=</span> <span class="n">bookings</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="s2">"Cost"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">destination</span> <span class="o">=</span> <span class="n">bookings</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="s2">"boDest"</span><span class="p">]</span>
 </pre></div>
 </div>
 <p>This will raise a <code class="xref py py-exc docutils literal notranslate"><span class="pre">KeyError</span></code> if the string you pass in
 doesn’t match a variable name or description.</p>
 <p>There is also a shortcut for this by using the <code class="docutils literal notranslate"><span class="pre">[]</span></code> operator
 directly on the table itself:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cost</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Cost&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">destination</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;boDest&quot;</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cost</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Cost"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">destination</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"boDest"</span><span class="p">]</span>
 </pre></div>
 </div>
 <p>You can be explicit about picking by name or description
 by using the <code class="xref py py-attr docutils literal notranslate"><span class="pre">names</span></code> or <code class="xref py py-attr docutils literal notranslate"><span class="pre">descs</span></code> attribute
 on <code class="xref py py-attr docutils literal notranslate"><span class="pre">variables</span></code>:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">travel_date</span> <span class="o">=</span> <span class="n">bookings</span><span class="o">.</span><span class="n">variables</span><span class="o">.</span><span class="n">names</span><span class="p">[</span><span class="s2">&quot;boTrav&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">profit</span> <span class="o">=</span> <span class="n">bookings</span><span class="o">.</span><span class="n">variables</span><span class="o">.</span><span class="n">descs</span><span class="p">[</span><span class="s2">&quot;Profit&quot;</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">travel_date</span> <span class="o">=</span> <span class="n">bookings</span><span class="o">.</span><span class="n">variables</span><span class="o">.</span><span class="n">names</span><span class="p">[</span><span class="s2">"boTrav"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">profit</span> <span class="o">=</span> <span class="n">bookings</span><span class="o">.</span><span class="n">variables</span><span class="o">.</span><span class="n">descs</span><span class="p">[</span><span class="s2">"Profit"</span><span class="p">]</span>
 </pre></div>
 </div>
 <p>This will similarly raise a <code class="xref py py-exc docutils literal notranslate"><span class="pre">KeyError</span></code>
@@ -389,7 +389,7 @@ the number of variables on the table:</p>
 </div>
 <p>You can iterate over the variables:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">bookings</span><span class="o">.</span><span class="n">variables</span><span class="p">:</span>
-<span class="gp">... </span>    <span class="k">if</span> <span class="n">var</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">&quot;Numeric&quot;</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="k">if</span> <span class="n">var</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"Numeric"</span><span class="p">:</span>
 <span class="gp">... </span>        <span class="nb">print</span><span class="p">(</span><span class="n">var</span><span class="o">.</span><span class="n">description</span><span class="p">)</span>
 <span class="gp">...</span>
 <span class="go">Cost</span>
@@ -397,10 +397,10 @@ the number of variables on the table:</p>
 </pre></div>
 </div>
 <p>You can also iterate over the variable names or descriptions:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">bookings</span><span class="o">.</span><span class="n">variables</span><span class="o">.</span><span class="n">names</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">n</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;bo&quot;</span><span class="p">)]</span>
-<span class="go">[&#39;deType&#39;, &#39;deGrade&#39;, &#39;deMgr&#39;, &#39;deFacil&#39;]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">bookings</span><span class="o">.</span><span class="n">variables</span><span class="o">.</span><span class="n">descs</span> <span class="k">if</span> <span class="s2">&quot;date&quot;</span> <span class="ow">in</span> <span class="n">d</span><span class="o">.</span><span class="n">lower</span><span class="p">()]</span>
-<span class="go">[&#39;Booking Date&#39;, &#39;Travel Date&#39;, &#39;Busy dates&#39;]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">bookings</span><span class="o">.</span><span class="n">variables</span><span class="o">.</span><span class="n">names</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">n</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"bo"</span><span class="p">)]</span>
+<span class="go">['deType', 'deGrade', 'deMgr', 'deFacil']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">bookings</span><span class="o">.</span><span class="n">variables</span><span class="o">.</span><span class="n">descs</span> <span class="k">if</span> <span class="s2">"date"</span> <span class="ow">in</span> <span class="n">d</span><span class="o">.</span><span class="n">lower</span><span class="p">()]</span>
+<span class="go">['Booking Date', 'Travel Date', 'Busy dates']</span>
 </pre></div>
 </div>
 <div class="admonition note">
@@ -422,10 +422,10 @@ on using variable objects.</p>
 <span class="sig-name descname"><span class="pre">datagrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">columns</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">selection</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_rows</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#datagrid" title="Link to this definition"></a></dt>
 <dd><p>Build a data grid with this table as the resolve table.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cols</span> <span class="o">=</span> <span class="p">(</span>
-<span class="go">        [people[var] for var in (&quot;Initial&quot;, &quot;Surname&quot;)]</span>
-<span class="go">        + [bookings[var] for var in (&quot;boDate&quot;, &quot;boCost&quot;, &quot;boDest&quot;)]</span>
+<span class="go">        [people[var] for var in ("Initial", "Surname")]</span>
+<span class="go">        + [bookings[var] for var in ("boDate", "boCost", "boDest")]</span>
 <span class="go">    )</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">northern</span> <span class="o">=</span> <span class="n">households</span><span class="p">[</span><span class="s2">&quot;Region&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="s2">&quot;01&quot;</span><span class="p">,</span> <span class="s2">&quot;02&quot;</span><span class="p">,</span> <span class="s2">&quot;13&quot;</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">northern</span> <span class="o">=</span> <span class="n">households</span><span class="p">[</span><span class="s2">"Region"</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"01"</span><span class="p">,</span> <span class="s2">"02"</span><span class="p">,</span> <span class="s2">"13"</span><span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">datagrid</span> <span class="o">=</span> <span class="n">bookings</span><span class="o">.</span><span class="n">datagrid</span><span class="p">(</span><span class="n">cols</span><span class="p">,</span> <span class="n">northern</span><span class="p">,</span> <span class="n">max_rows</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">datagrid</span><span class="o">.</span><span class="n">to_df</span><span class="p">()</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 <span class="go">  Initial   Surname Booking Date     Cost    Destination</span>
@@ -448,11 +448,11 @@ Refer to the <a class="reference internal" href="datagrid.html#datagrid-referenc
 <span class="sig-name descname"><span class="pre">cube</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dimensions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">measures</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">selection</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cube" title="Link to this definition"></a></dt>
 <dd><p>Build a cube with this table as the resolve table.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cube</span> <span class="o">=</span> <span class="n">bookings</span><span class="o">.</span><span class="n">cube</span><span class="p">(</span>
-<span class="go">        [people[&quot;Occupation&quot;], bookings[&quot;Product&quot;]],</span>
-<span class="go">        selection=(bookings[&quot;Cost&quot;] &gt; 200),</span>
+<span class="go">        [people["Occupation"], bookings["Product"]],</span>
+<span class="go">        selection=(bookings["Cost"] &gt; 200),</span>
 <span class="go">    )</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">df</span> <span class="o">=</span> <span class="n">cube</span><span class="o">.</span><span class="n">to_df</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">df</span><span class="o">.</span><span class="n">unstack</span><span class="p">()</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">df</span><span class="o">.</span><span class="n">unstack</span><span class="p">()</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">" "</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
 <span class="go">                     Bookings</span>
 <span class="go">Product         Accommodation  Flight Package</span>
 <span class="go">Occupation</span>

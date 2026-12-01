@@ -6,15 +6,15 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Change Log &mdash; py-apteco 0.8.2 documentation</title>
+  <title>Change Log &mdash; py-apteco 0.9.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=f0e53977" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=dbee5847"></script>
+      <script src="_static/documentation_options.js?v=39bb1c6d"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/js/theme.js"></script>
@@ -50,79 +50,85 @@
 <li class="toctree-l1"><a class="reference internal" href="tutorial.html">Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="reference.html">Reference</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Change Log</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#version-0-8-2">Version 0.8.2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#version-0-9-0">Version 0.9.0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#changed-backwards-incompatible">Changed (backwards-incompatible)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#changed">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#fixed">Fixed</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#version-0-8-1">Version 0.8.1</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#version-0-8-2">Version 0.8.2</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#id1">Fixed</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#version-0-8-0">Version 0.8.0</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#changed-backwards-incompatible">Changed (backwards-incompatible)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#changed">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#added">Added</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#version-0-8-1">Version 0.8.1</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#id2">Fixed</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#version-0-7-1">Version 0.7.1</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id3">Fixed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#version-0-8-0">Version 0.8.0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id3">Changed (backwards-incompatible)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#added">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">Fixed</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#version-0-7-0">Version 0.7.0</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id4">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id5">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#deprecated">Deprecated</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#version-0-7-1">Version 0.7.1</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#id6">Fixed</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#version-0-6-0">Version 0.6.0</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#version-0-7-0">Version 0.7.0</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#id7">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#id8">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#removed">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#deprecated">Deprecated</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#id9">Fixed</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#version-0-5-0">Version 0.5.0</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#version-0-6-0">Version 0.6.0</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#id10">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#id11">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id12">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#removed">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id12">Fixed</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#version-0-4-0">Version 0.4.0</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#version-0-5-0">Version 0.5.0</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#id13">Added</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#id14">Changed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#id15">Removed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id16">Fixed</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#version-0-4-0">Version 0.4.0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id16">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id17">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id18">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id19">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#version-0-3-2">Version 0.3.2</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id17">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id20">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#version-0-3-1">Version 0.3.1</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id18">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id21">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#version-0-3-0">Version 0.3.0</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id19">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id20">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id22">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id23">Changed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#version-0-2-0">Version 0.2.0</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id21">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id24">Added</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#version-0-1-2">Version 0.1.2</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id22">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id25">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#version-0-1-1">Version 0.1.1</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id23">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id26">Fixed</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#version-0-1-0">Version 0.1.0</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id24">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id27">Added</a></li>
 </ul>
 </li>
 </ul>
@@ -157,11 +163,43 @@
              
   <section id="change-log">
 <h1>Change Log<a class="headerlink" href="#change-log" title="Link to this heading"></a></h1>
+<section id="version-0-9-0">
+<h2>Version 0.9.0<a class="headerlink" href="#version-0-9-0" title="Link to this heading"></a></h2>
+<p><em>2026-12-01</em></p>
+<section id="changed-backwards-incompatible">
+<h3>Changed (backwards-incompatible)<a class="headerlink" href="#changed-backwards-incompatible" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Python 3.11 or later is now required (Python 3.10 is no longer supported).</p></li>
+</ul>
+</section>
+<section id="changed">
+<h3>Changed<a class="headerlink" href="#changed" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Continuous integration has moved from Azure Pipelines to GitHub Actions.
+Tests now run on Python 3.11 to 3.15,
+and against the minimum supported versions of pandas and numpy.</p></li>
+</ul>
+</section>
+<section id="fixed">
+<h3>Fixed<a class="headerlink" href="#fixed" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>py-apteco can now be installed on Python 3.13 and later,
+as the upper limit on the Python version has been removed.</p></li>
+<li><p>Added support for pandas 3 (pandas 2.2 or later and numpy 1.26 or later are required).</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">to_df()</span></code> method on <code class="docutils literal notranslate"><span class="pre">DataGrid</span></code> now works with pandas 3,
+and numeric and datetime columns get their proper types again
+(with pandas 2 they were returned as <code class="docutils literal notranslate"><span class="pre">object</span></code> columns).</p></li>
+<li><p>Error messages that mention a variable’s type now show the type
+(for example, <code class="docutils literal notranslate"><span class="pre">DateTime</span></code>) rather than <code class="docutils literal notranslate"><span class="pre">VariableType.DATETIME</span></code>.</p></li>
+<li><p>Updated various other dependencies.</p></li>
+</ul>
+</section>
+</section>
 <section id="version-0-8-2">
 <h2>Version 0.8.2<a class="headerlink" href="#version-0-8-2" title="Link to this heading"></a></h2>
 <p><em>2025-09-18</em></p>
-<section id="fixed">
-<h3>Fixed<a class="headerlink" href="#fixed" title="Link to this heading"></a></h3>
+<section id="id1">
+<h3>Fixed<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>Removed pySimpleGui dependency, which was only used in a deprecated
 code path for getting passwords from the user.</p></li>
@@ -173,8 +211,8 @@ code path for getting passwords from the user.</p></li>
 <section id="version-0-8-1">
 <h2>Version 0.8.1<a class="headerlink" href="#version-0-8-1" title="Link to this heading"></a></h2>
 <p><em>2023-07-18</em></p>
-<section id="id1">
-<h3>Fixed<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<section id="id2">
+<h3>Fixed<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>The <code class="docutils literal notranslate"><span class="pre">limit()</span></code> method on <code class="docutils literal notranslate"><span class="pre">Selection</span></code> now accepts a range of integers
 or percentages.</p></li>
@@ -186,15 +224,15 @@ their inputs.</p></li>
 <section id="version-0-8-0">
 <h2>Version 0.8.0<a class="headerlink" href="#version-0-8-0" title="Link to this heading"></a></h2>
 <p><em>2021-05-26</em></p>
-<section id="changed-backwards-incompatible">
-<h3>Changed (backwards-incompatible)<a class="headerlink" href="#changed-backwards-incompatible" title="Link to this heading"></a></h3>
+<section id="id3">
+<h3>Changed (backwards-incompatible)<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>The <code class="docutils literal notranslate"><span class="pre">to_df()</span></code> method on <code class="docutils literal notranslate"><span class="pre">Cube</span></code> no longer returns <em>Unclassified</em> and <em>Totals</em> rows
 by default (can be included by using new <code class="docutils literal notranslate"><span class="pre">unclassified</span></code> and <code class="docutils literal notranslate"><span class="pre">totals</span></code> parameters).</p></li>
 </ul>
 </section>
-<section id="changed">
-<h3>Changed<a class="headerlink" href="#changed" title="Link to this heading"></a></h3>
+<section id="id4">
+<h3>Changed<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>The <code class="docutils literal notranslate"><span class="pre">type</span></code> attribute on <code class="docutils literal notranslate"><span class="pre">Variable</span></code> objects is now a Python <code class="docutils literal notranslate"><span class="pre">Enum</span></code>,
 though this is implemented in a way that is backwards-compatible with strings.</p></li>
@@ -218,8 +256,8 @@ to the given value.</p></li>
 corresponding to the <code class="docutils literal notranslate"><span class="pre">before()</span></code> and <code class="docutils literal notranslate"><span class="pre">after()</span></code> methods.</p></li>
 </ul>
 </section>
-<section id="id2">
-<h3>Fixed<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<section id="id5">
+<h3>Fixed<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">TextVariable.between()</span></code> method now ignores case,
 and checks that <code class="docutils literal notranslate"><span class="pre">start</span></code> comes before <code class="docutils literal notranslate"><span class="pre">end</span></code>.</p></li>
@@ -229,8 +267,8 @@ and checks that <code class="docutils literal notranslate"><span class="pre">sta
 <section id="version-0-7-1">
 <h2>Version 0.7.1<a class="headerlink" href="#version-0-7-1" title="Link to this heading"></a></h2>
 <p><em>2021-01-27</em></p>
-<section id="id3">
-<h3>Fixed<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<section id="id6">
+<h3>Fixed<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>Creating a session with a new system no longer produces an error on the first attempt.
 Fixed by requiring <code class="docutils literal notranslate"><span class="pre">apteco-api</span></code> v0.2.1, in which the <cite>last_login</cite> parameter on
@@ -241,8 +279,8 @@ Fixed by requiring <code class="docutils literal notranslate"><span class="pre">
 <section id="version-0-7-0">
 <h2>Version 0.7.0<a class="headerlink" href="#version-0-7-0" title="Link to this heading"></a></h2>
 <p><em>2021-01-26</em></p>
-<section id="id4">
-<h3>Added<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<section id="id7">
+<h3>Added<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>Added <code class="docutils literal notranslate"><span class="pre">LimitClause</span></code>, <code class="docutils literal notranslate"><span class="pre">TopNClause</span></code>, <code class="docutils literal notranslate"><span class="pre">NPerVariableClause</span></code>, <code class="docutils literal notranslate"><span class="pre">NPerTableClause</span></code>
 classes for creating selections with limits.</p></li>
@@ -269,8 +307,8 @@ classes for creating selections with limits.</p></li>
 with missing values.</p></li>
 </ul>
 </section>
-<section id="id5">
-<h3>Changed<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<section id="id8">
+<h3>Changed<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>Cubes can now have multiple measures rather than just the single default count.</p></li>
 <li><p>For cubes with just a single dimension, <code class="docutils literal notranslate"><span class="pre">Cube.to_df()</span></code> now returns a DataFrame
@@ -284,8 +322,8 @@ with a normal <code class="docutils literal notranslate"><span class="pre">Index
 <li><p><code class="docutils literal notranslate"><span class="pre">NumericVariable.min</span></code> → use <code class="docutils literal notranslate"><span class="pre">NumericVariable.min_value</span></code></p></li>
 </ul>
 </section>
-<section id="id6">
-<h3>Fixed<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<section id="id9">
+<h3>Fixed<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>Process that validates cube dimensions and measures has been improved
 to catch some invalid combinations that were previously allowed,
@@ -296,8 +334,8 @@ and allow some valid combinations that were previously prevented.</p></li>
 <section id="version-0-6-0">
 <h2>Version 0.6.0<a class="headerlink" href="#version-0-6-0" title="Link to this heading"></a></h2>
 <p><em>2020-10-22</em></p>
-<section id="id7">
-<h3>Added<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<section id="id10">
+<h3>Added<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>Added ability to pick variables by description.</p></li>
 <li><p>Added <code class="docutils literal notranslate"><span class="pre">table_name</span></code> property to <code class="docutils literal notranslate"><span class="pre">Variable</span></code> classes (alias of <code class="docutils literal notranslate"><span class="pre">table.name</span></code>).</p></li>
@@ -323,8 +361,8 @@ to enable building Data Grids and Cubes directly from these.</p></li>
 <li><p>Added <code class="docutils literal notranslate"><span class="pre">AptecoDeprecationWarning</span></code> for warning about deprecated features.</p></li>
 </ul>
 </section>
-<section id="id8">
-<h3>Changed<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<section id="id11">
+<h3>Changed<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>Simplified some <code class="docutils literal notranslate"><span class="pre">Table</span></code> attribute names
 (the old names still work but issue an <code class="docutils literal notranslate"><span class="pre">AptecoDeprecationWarning</span></code>):</p>
@@ -374,8 +412,8 @@ now have the data type that matches the FastStats variable for that column.</p><
 and it is planned to implement these methods for applicable variable types in future.</p></li>
 </ul>
 </section>
-<section id="id9">
-<h3>Fixed<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<section id="id12">
+<h3>Fixed<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>During variables initialisation process,
 variables with unrecognised type now log a warning rather than raising exception
@@ -389,8 +427,8 @@ to a table that is not a direct ancestor or descendant
 <section id="version-0-5-0">
 <h2>Version 0.5.0<a class="headerlink" href="#version-0-5-0" title="Link to this heading"></a></h2>
 <p><em>2020-06-03</em></p>
-<section id="id10">
-<h3>Added<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<section id="id13">
+<h3>Added<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>Added <code class="docutils literal notranslate"><span class="pre">DataGrid</span></code> class for creating Data Grids (export of FastStats data).</p></li>
 <li><p>Added <code class="docutils literal notranslate"><span class="pre">Cube</span></code> class for creating Cubes (summary of FastStats data).</p></li>
@@ -398,15 +436,15 @@ to a table that is not a direct ancestor or descendant
 for converting these objects to a Pandas <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code>.</p></li>
 </ul>
 </section>
-<section id="id11">
-<h3>Changed<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<section id="id14">
+<h3>Changed<a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>You can now import <code class="docutils literal notranslate"><span class="pre">login</span></code>, <code class="docutils literal notranslate"><span class="pre">login_with_password</span></code> and <code class="docutils literal notranslate"><span class="pre">Session</span></code>,
 along with the new <code class="docutils literal notranslate"><span class="pre">DataGrid</span></code> and <code class="docutils literal notranslate"><span class="pre">Cube</span></code>, directly from the <code class="docutils literal notranslate"><span class="pre">apteco</span></code> package.</p></li>
 </ul>
 </section>
-<section id="id12">
-<h3>Removed<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
+<section id="id15">
+<h3>Removed<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>Removed <code class="docutils literal notranslate"><span class="pre">select()</span></code> method from <code class="docutils literal notranslate"><span class="pre">Table</span></code> and <code class="docutils literal notranslate"><span class="pre">Clause</span></code> classes
 and <code class="docutils literal notranslate"><span class="pre">select()</span></code> function from query module,
@@ -419,8 +457,8 @@ It was wanted to reserve the <code class="docutils literal notranslate"><span cl
 <section id="version-0-4-0">
 <h2>Version 0.4.0<a class="headerlink" href="#version-0-4-0" title="Link to this heading"></a></h2>
 <p><em>2020-04-07</em></p>
-<section id="id13">
-<h3>Added<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
+<section id="id16">
+<h3>Added<a class="headerlink" href="#id16" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>Added the ability to build selections using the
 <code class="docutils literal notranslate"><span class="pre">==</span></code>, <code class="docutils literal notranslate"><span class="pre">!=</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;=</span></code>, <code class="docutils literal notranslate"><span class="pre">&gt;=</span></code> comparison operators with
@@ -444,8 +482,8 @@ so tests now run automatically during development process.
 This includes measuring test coverage.</p></li>
 </ul>
 </section>
-<section id="id14">
-<h3>Changed<a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
+<section id="id17">
+<h3>Changed<a class="headerlink" href="#id17" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">login()</span></code> and <code class="docutils literal notranslate"><span class="pre">login_with_password()</span></code> functions now return <code class="docutils literal notranslate"><span class="pre">Session</span></code> object
 directly, instead of an intermediary <code class="docutils literal notranslate"><span class="pre">Credentials</span></code> object.</p></li>
@@ -467,8 +505,8 @@ it now gives more specific error messages about what went wrong.</p></li>
 it now tells you about all the cases that fail, not just the first one it finds.</p></li>
 </ul>
 </section>
-<section id="id15">
-<h3>Removed<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
+<section id="id18">
+<h3>Removed<a class="headerlink" href="#id18" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>Removed <code class="docutils literal notranslate"><span class="pre">CombinedCategoriesVariable</span></code> class,
 as its implementation didn’t cover all types of Combined Categories variables.
@@ -478,8 +516,8 @@ It is planned to re-implement Combined Categories variable support in future.</p
 It is planned to re-implement this method for relevant variables in future.</p></li>
 </ul>
 </section>
-<section id="id16">
-<h3>Fixed<a class="headerlink" href="#id16" title="Link to this heading"></a></h3>
+<section id="id19">
+<h3>Fixed<a class="headerlink" href="#id19" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>Session initialization process now loads all system tables,
 not just the first 10.</p></li>
@@ -491,8 +529,8 @@ for building selections (with <code class="docutils literal notranslate"><span c
 <section id="version-0-3-2">
 <h2>Version 0.3.2<a class="headerlink" href="#version-0-3-2" title="Link to this heading"></a></h2>
 <p><em>2019-10-01</em></p>
-<section id="id17">
-<h3>Fixed<a class="headerlink" href="#id17" title="Link to this heading"></a></h3>
+<section id="id20">
+<h3>Fixed<a class="headerlink" href="#id20" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>Improved code syntax highlighting in the README.</p></li>
 </ul>
@@ -501,8 +539,8 @@ for building selections (with <code class="docutils literal notranslate"><span c
 <section id="version-0-3-1">
 <h2>Version 0.3.1<a class="headerlink" href="#version-0-3-1" title="Link to this heading"></a></h2>
 <p><em>2019-10-01</em></p>
-<section id="id18">
-<h3>Fixed<a class="headerlink" href="#id18" title="Link to this heading"></a></h3>
+<section id="id21">
+<h3>Fixed<a class="headerlink" href="#id21" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>Set Getting Started guide as the README.</p></li>
 </ul>
@@ -511,15 +549,15 @@ for building selections (with <code class="docutils literal notranslate"><span c
 <section id="version-0-3-0">
 <h2>Version 0.3.0<a class="headerlink" href="#version-0-3-0" title="Link to this heading"></a></h2>
 <p><em>2019-10-01</em></p>
-<section id="id19">
-<h3>Added<a class="headerlink" href="#id19" title="Link to this heading"></a></h3>
+<section id="id22">
+<h3>Added<a class="headerlink" href="#id22" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>Added <code class="docutils literal notranslate"><span class="pre">DateListClause</span></code> for creating selections with list of dates.</p></li>
 <li><p>Added <code class="docutils literal notranslate"><span class="pre">select()</span></code> method to <code class="docutils literal notranslate"><span class="pre">Tables</span></code> class to enable counting empty queries.</p></li>
 </ul>
 </section>
-<section id="id20">
-<h3>Changed<a class="headerlink" href="#id20" title="Link to this heading"></a></h3>
+<section id="id23">
+<h3>Changed<a class="headerlink" href="#id23" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>Each variable type now has a specific class with only the attributes pertinent to it.</p></li>
 </ul>
@@ -528,8 +566,8 @@ for building selections (with <code class="docutils literal notranslate"><span c
 <section id="version-0-2-0">
 <h2>Version 0.2.0<a class="headerlink" href="#version-0-2-0" title="Link to this heading"></a></h2>
 <p><em>2019-08-23</em></p>
-<section id="id21">
-<h3>Added<a class="headerlink" href="#id21" title="Link to this heading"></a></h3>
+<section id="id24">
+<h3>Added<a class="headerlink" href="#id24" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>Added <code class="docutils literal notranslate"><span class="pre">serialize()</span></code> and <code class="docutils literal notranslate"><span class="pre">deserialize()</span></code> methods to the <code class="docutils literal notranslate"><span class="pre">Session</span></code> class.</p></li>
 <li><p>Added documentation (Getting Started guide and Change Log).</p></li>
@@ -539,8 +577,8 @@ for building selections (with <code class="docutils literal notranslate"><span c
 <section id="version-0-1-2">
 <h2>Version 0.1.2<a class="headerlink" href="#version-0-1-2" title="Link to this heading"></a></h2>
 <p><em>2019-08-05</em></p>
-<section id="id22">
-<h3>Fixed<a class="headerlink" href="#id22" title="Link to this heading"></a></h3>
+<section id="id25">
+<h3>Fixed<a class="headerlink" href="#id25" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>Fixed not being able to connect to a different API host after first connection
 during any single Python session.</p></li>
@@ -550,8 +588,8 @@ during any single Python session.</p></li>
 <section id="version-0-1-1">
 <h2>Version 0.1.1<a class="headerlink" href="#version-0-1-1" title="Link to this heading"></a></h2>
 <p><em>2019-08-05</em></p>
-<section id="id23">
-<h3>Fixed<a class="headerlink" href="#id23" title="Link to this heading"></a></h3>
+<section id="id26">
+<h3>Fixed<a class="headerlink" href="#id26" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>Fixed <code class="docutils literal notranslate"><span class="pre">isin()</span></code> method on variables not working.</p></li>
 </ul>
@@ -560,8 +598,8 @@ during any single Python session.</p></li>
 <section id="version-0-1-0">
 <h2>Version 0.1.0<a class="headerlink" href="#version-0-1-0" title="Link to this heading"></a></h2>
 <p><em>2019-07-05</em></p>
-<section id="id24">
-<h3>Added<a class="headerlink" href="#id24" title="Link to this heading"></a></h3>
+<section id="id27">
+<h3>Added<a class="headerlink" href="#id27" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>Added <code class="docutils literal notranslate"><span class="pre">login()</span></code> and <code class="docutils literal notranslate"><span class="pre">login_with_password()</span></code> functions to log in to the API.</p></li>
 <li><p>Added <code class="docutils literal notranslate"><span class="pre">Session</span></code> class for creating an API session.</p></li>

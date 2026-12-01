@@ -6,15 +6,15 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>7. Controlling selection structure and tables &mdash; py-apteco 0.8.2 documentation</title>
+  <title>7. Controlling selection structure and tables &mdash; py-apteco 0.9.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=f0e53977" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=dbee5847"></script>
+      <script src="../_static/documentation_options.js?v=39bb1c6d"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/js/theme.js"></script>
@@ -147,16 +147,16 @@ it is the table of the first (i.e. left-most) clause</p></li>
 including expressions in parentheses being evaluated first</p></li>
 </ul>
 <p>The following code demonstrates this:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">student</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;Occupation&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;4&quot;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">usa</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Destination&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;38&quot;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">student</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"Occupation"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"4"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">usa</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Destination"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"38"</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">student</span><span class="o">.</span><span class="n">table_name</span>
-<span class="go">&#39;People&#39;</span>
+<span class="go">'People'</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">usa</span><span class="o">.</span><span class="n">table_name</span>
-<span class="go">&#39;Bookings&#39;</span>
+<span class="go">'Bookings'</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="n">student</span> <span class="o">&amp;</span> <span class="n">usa</span><span class="p">)</span><span class="o">.</span><span class="n">table_name</span>
-<span class="go">&#39;People&#39;</span>
+<span class="go">'People'</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="n">usa</span> <span class="o">&amp;</span> <span class="n">student</span><span class="p">)</span><span class="o">.</span><span class="n">table_name</span>
-<span class="go">&#39;Bookings&#39;</span>
+<span class="go">'Bookings'</span>
 </pre></div>
 </div>
 <p>So if your selection uses elements from different tables,
@@ -171,7 +171,7 @@ using the multiplication operator <code class="docutils literal notranslate"><sp
 <span class="gp">&gt;&gt;&gt; </span><span class="n">been_to_usa</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
 <span class="go">273879</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">been_to_usa</span><span class="o">.</span><span class="n">table_name</span>
-<span class="go">&#39;People&#39;</span>
+<span class="go">'People'</span>
 </pre></div>
 </div>
 <div class="admonition note">

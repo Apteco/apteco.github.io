@@ -6,15 +6,15 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>4. Selecting with different variable types &mdash; py-apteco 0.8.2 documentation</title>
+  <title>4. Selecting with different variable types &mdash; py-apteco 0.9.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=f0e53977" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=dbee5847"></script>
+      <script src="../_static/documentation_options.js?v=39bb1c6d"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/js/theme.js"></script>
@@ -106,16 +106,16 @@ with different types of FastStats variables.</p>
 <p>As mentioned in the previous part, FastStats <strong>Selector</strong> variables
 require selector codes given as strings (Python <code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code> type).</p>
 <p>This is also true for <strong>Array</strong> and <strong>Flag Array</strong> variables:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">households</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">&quot;Households&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">ford_owners</span> <span class="o">=</span> <span class="n">households</span><span class="p">[</span><span class="s2">&quot;Car Make Code&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;FOR&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">households</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">"Households"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ford_owners</span> <span class="o">=</span> <span class="n">households</span><span class="p">[</span><span class="s2">"Car Make Code"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"FOR"</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">ford_owners</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
 <span class="go">51614</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">broadsheet_readers</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;Newspapers&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span>
-<span class="gp">... </span>    <span class="s2">&quot;Financial Times&quot;</span><span class="p">,</span>
-<span class="gp">... </span>    <span class="s2">&quot;The Times&quot;</span><span class="p">,</span>
-<span class="gp">... </span>    <span class="s2">&quot;Daily Telegraph&quot;</span><span class="p">,</span>
-<span class="gp">... </span>    <span class="s2">&quot;The Guardian&quot;</span><span class="p">,</span>
-<span class="gp">... </span>    <span class="s2">&quot;Independent&quot;</span><span class="p">,</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">broadsheet_readers</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"Newspapers"</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span>
+<span class="gp">... </span>    <span class="s2">"Financial Times"</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="s2">"The Times"</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="s2">"Daily Telegraph"</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="s2">"The Guardian"</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="s2">"Independent"</span><span class="p">,</span>
 <span class="gp">... </span><span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">broadsheet_readers</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
 <span class="go">531936</span>
@@ -131,11 +131,11 @@ as in the <a class="reference internal" href="tutorial_03.html#high-earners-exam
 <section id="numeric">
 <h2>Numeric<a class="headerlink" href="#numeric" title="Link to this heading"></a></h2>
 <p><strong>Numeric</strong> variables accept any number type:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">policies</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">&quot;Policies&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">ten_days_until_travel</span> <span class="o">=</span> <span class="n">policies</span><span class="p">[</span><span class="s2">&quot;Days Until Travel&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="mi">10</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">policies</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">"Policies"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ten_days_until_travel</span> <span class="o">=</span> <span class="n">policies</span><span class="p">[</span><span class="s2">"Days Until Travel"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">10</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">ten_days_until_travel</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
 <span class="go">5085</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">premium_87_65</span> <span class="o">=</span> <span class="n">policies</span><span class="p">[</span><span class="s2">&quot;Premium&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="mf">87.65</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">premium_87_65</span> <span class="o">=</span> <span class="n">policies</span><span class="p">[</span><span class="s2">"Premium"</span><span class="p">]</span> <span class="o">==</span> <span class="mf">87.65</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">premium_87_65</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
 <span class="go">8</span>
 </pre></div>
@@ -143,7 +143,7 @@ as in the <a class="reference internal" href="tutorial_03.html#high-earners-exam
 <p>As well as <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code> and <code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code> types, you can use other numerical types
 like <code class="xref py py-class docutils literal notranslate"><span class="pre">Decimal</span></code> from the built-in <code class="xref py py-mod docutils literal notranslate"><span class="pre">decimal</span></code> module:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">decimal</span><span class="w"> </span><span class="kn">import</span> <span class="n">Decimal</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">cost12345</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Cost&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">Decimal</span><span class="p">(</span><span class="s2">&quot;123.45&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cost12345</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Cost"</span><span class="p">]</span> <span class="o">==</span> <span class="n">Decimal</span><span class="p">(</span><span class="s2">"123.45"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">cost12345</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
 <span class="go">11</span>
 </pre></div>
@@ -152,12 +152,12 @@ like <code class="xref py py-class docutils literal notranslate"><span class="pr
 <section id="text">
 <h2>Text<a class="headerlink" href="#text" title="Link to this heading"></a></h2>
 <p><strong>Text</strong> variables use Python strings:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">smiths</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;Surname&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;Smith&quot;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">smiths</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"Surname"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Smith"</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">smiths</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
 <span class="go">13302</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">vowel_initial</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;Initial&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="nb">list</span><span class="p">(</span><span class="s2">&quot;AEIOU&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">vowel_initial</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"Initial"</span><span class="p">]</span> <span class="o">==</span> <span class="nb">list</span><span class="p">(</span><span class="s2">"AEIOU"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">vowel_initial</span><span class="o">.</span><span class="n">values</span>
-<span class="go">[&#39;A&#39;, &#39;E&#39;, &#39;I&#39;, &#39;O&#39;, &#39;U&#39;]</span>
+<span class="go">['A', 'E', 'I', 'O', 'U']</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">vowel_initial</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
 <span class="go">168548</span>
 </pre></div>
@@ -168,10 +168,10 @@ like <code class="xref py py-class docutils literal notranslate"><span class="pr
 <p><strong>Date</strong> and <strong>DateTime</strong> variables use the built-in Python <code class="xref py py-class docutils literal notranslate"><span class="pre">datetime.date</span></code>
 and <code class="xref py py-class docutils literal notranslate"><span class="pre">datetime.datetime</span></code> types.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">christmas_day_2019</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Booking Date&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">date</span><span class="p">(</span><span class="mi">2019</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">25</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">christmas_day_2019</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Booking Date"</span><span class="p">]</span> <span class="o">==</span> <span class="n">date</span><span class="p">(</span><span class="mi">2019</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">25</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">christmas_day_2019</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
 <span class="go">627</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">travel_on_1st</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Travel Date&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">travel_on_1st</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Travel Date"</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span>
 <span class="gp">... </span>    <span class="n">date</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 <span class="gp">... </span>    <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2016</span><span class="p">,</span> <span class="mi">2020</span><span class="p">)</span>
 <span class="gp">... </span>    <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">13</span><span class="p">)</span>

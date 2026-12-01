@@ -6,15 +6,15 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Variables &mdash; py-apteco 0.8.2 documentation</title>
+  <title>Variables &mdash; py-apteco 0.9.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=f0e53977" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=dbee5847"></script>
+      <script src="../../_static/documentation_options.js?v=39bb1c6d"></script>
       <script src="../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/js/theme.js"></script>
@@ -128,21 +128,21 @@ when you initialize a <code class="xref py py-class docutils literal notranslate
 <section id="basic-use">
 <h2>Basic use<a class="headerlink" href="#basic-use" title="Link to this heading"></a></h2>
 <p>Retrieving a variable from a <code class="xref py py-class docutils literal notranslate"><span class="pre">Session</span></code> object:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cost</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="s2">&quot;Cost&quot;</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cost</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="s2">"Cost"</span><span class="p">]</span>
 </pre></div>
 </div>
 <p>Retrieving a variable from its <code class="xref py py-class docutils literal notranslate"><span class="pre">Table</span></code> object:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">gender</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;Gender&quot;</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">gender</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"Gender"</span><span class="p">]</span>
 </pre></div>
 </div>
 <p>Examining variable metadata:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span>
-<span class="gp">... </span>    <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">cost</span><span class="o">.</span><span class="n">description</span><span class="si">}</span><span class="s2">&#39; is a&quot;</span>
-<span class="gp">... </span>    <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">&#39; virtual&#39;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">cost</span><span class="o">.</span><span class="n">is_virtual</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="si">}</span><span class="s2">&quot;</span>
-<span class="gp">... </span>    <span class="sa">f</span><span class="s2">&quot; </span><span class="si">{</span><span class="n">cost</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2"> variable on the &#39;</span><span class="si">{</span><span class="n">cost</span><span class="o">.</span><span class="n">table_name</span><span class="si">}</span><span class="s2">&#39; table.&quot;</span>
+<span class="gp">... </span>    <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">cost</span><span class="o">.</span><span class="n">description</span><span class="si">}</span><span class="s2">' is a"</span>
+<span class="gp">... </span>    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">' virtual'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">cost</span><span class="o">.</span><span class="n">is_virtual</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">''</span><span class="si">}</span><span class="s2">"</span>
+<span class="gp">... </span>    <span class="sa">f</span><span class="s2">" </span><span class="si">{</span><span class="n">cost</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2"> variable on the '</span><span class="si">{</span><span class="n">cost</span><span class="o">.</span><span class="n">table_name</span><span class="si">}</span><span class="s2">' table."</span>
 <span class="gp">... </span><span class="p">)</span>
 <span class="gp">...</span>
-<span class="go">&#39;Cost&#39; is a Numeric variable on the &#39;Bookings&#39; table.</span>
+<span class="go">'Cost' is a Numeric variable on the 'Bookings' table.</span>
 </pre></div>
 </div>
 <p>Building a selection:</p>
@@ -159,20 +159,20 @@ when you initialize a <code class="xref py py-class docutils literal notranslate
 <p>Variables can be accessed through the <code class="xref py py-attr docutils literal notranslate"><span class="pre">variables</span></code> attribute
 on a <code class="xref py py-class docutils literal notranslate"><span class="pre">Session</span></code> object.
 You can look up variables by their name or description:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">surname</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="s2">&quot;peSName&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">cost</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="s2">&quot;Cost&quot;</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">surname</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="s2">"peSName"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cost</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="s2">"Cost"</span><span class="p">]</span>
 </pre></div>
 </div>
 <p>Similarly, there is a <code class="xref py py-attr docutils literal notranslate"><span class="pre">variables</span></code> attribute on each <code class="xref py py-class docutils literal notranslate"><span class="pre">Table</span></code> object
 for accessing the variables from that table:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">surname</span> <span class="o">=</span> <span class="n">people</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="s2">&quot;peSName&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">cost</span> <span class="o">=</span> <span class="n">bookings</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="s2">&quot;Cost&quot;</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">surname</span> <span class="o">=</span> <span class="n">people</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="s2">"peSName"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cost</span> <span class="o">=</span> <span class="n">bookings</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="s2">"Cost"</span><span class="p">]</span>
 </pre></div>
 </div>
 <p>However, for convenience it’s possible to just index directly into
 the <code class="xref py py-class docutils literal notranslate"><span class="pre">Table</span></code> itself:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">surname</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;peSName&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">cost</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Cost&quot;</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">surname</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"peSName"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cost</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Cost"</span><span class="p">]</span>
 </pre></div>
 </div>
 </section>
@@ -181,11 +181,11 @@ the <code class="xref py py-class docutils literal notranslate"><span class="pre
 <p>Variable objects can be used as the starting point for creating selections.
 Selections can be built up by specifying accepted values for a given variable
 using the Python comparison operators:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">destination</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="s2">&quot;Destination&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">bookings_to_sweden</span> <span class="o">=</span> <span class="n">destination</span> <span class="o">==</span> <span class="s2">&quot;29&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">destination</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="s2">"Destination"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">bookings_to_sweden</span> <span class="o">=</span> <span class="n">destination</span> <span class="o">==</span> <span class="s2">"29"</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">bookings_to_sweden</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
 <span class="go">25207</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">profit</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="s2">&quot;Profit&quot;</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">profit</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="s2">"Profit"</span><span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">high_value_bookings</span> <span class="o">=</span> <span class="n">profit</span> <span class="o">&gt;</span> <span class="mi">500</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">high_value_bookings</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
 <span class="go">14428</span>
@@ -325,15 +325,15 @@ a standard FastStats <strong>Selector</strong> variable.</p>
 <p>Use the equals operator <code class="docutils literal notranslate"><span class="pre">==</span></code> to select records
 where this selector variable equals the given value.
 If multiple values are given, it must be equal to one of them.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sweden</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Destination&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;29&quot;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">high_earners</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;Income&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="s2">&quot;07&quot;</span><span class="p">,</span> <span class="s2">&quot;08&quot;</span><span class="p">,</span> <span class="s2">&quot;09&quot;</span><span class="p">,</span> <span class="s2">&quot;10&quot;</span><span class="p">,</span> <span class="s2">&quot;11&quot;</span><span class="p">]</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sweden</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Destination"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"29"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">high_earners</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"Income"</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"07"</span><span class="p">,</span> <span class="s2">"08"</span><span class="p">,</span> <span class="s2">"09"</span><span class="p">,</span> <span class="s2">"10"</span><span class="p">,</span> <span class="s2">"11"</span><span class="p">]</span>
 </pre></div>
 </div>
 <p>Use the ‘not equals’ operator <code class="docutils literal notranslate"><span class="pre">!=</span></code> to select records
 where this selector variable does not equal the given value.
 If multiple values are given, it must not be equal to any of them.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">not_unclassified</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;Occupation&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">&quot;!&quot;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">england</span> <span class="o">=</span> <span class="n">households</span><span class="p">[</span><span class="s2">&quot;Region&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="p">[</span><span class="s2">&quot;10&quot;</span><span class="p">,</span> <span class="s2">&quot;11&quot;</span><span class="p">,</span> <span class="s2">&quot;12&quot;</span><span class="p">,</span> <span class="s2">&quot;14&quot;</span><span class="p">]</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">not_unclassified</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"Occupation"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"!"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">england</span> <span class="o">=</span> <span class="n">households</span><span class="p">[</span><span class="s2">"Region"</span><span class="p">]</span> <span class="o">!=</span> <span class="p">[</span><span class="s2">"10"</span><span class="p">,</span> <span class="s2">"11"</span><span class="p">,</span> <span class="s2">"12"</span><span class="p">,</span> <span class="s2">"14"</span><span class="p">]</span>
 </pre></div>
 </div>
 </section>
@@ -396,35 +396,35 @@ from the selection (default is <cite>True</cite>)</p></li>
 <p>Use the <code class="docutils literal notranslate"><span class="pre">==</span></code> operator to select records
 where this numeric variable equals the given value.
 If multiple values are given, it must be equal to one of them.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">booked_3_days_ago</span> <span class="o">=</span> <span class="n">policies</span><span class="p">[</span><span class="s2">&quot;Days Since Booking&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="mi">3</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">cost_multiple_of_100</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Cost&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="n">i</span> <span class="o">*</span> <span class="mi">100</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">284</span><span class="p">)]</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">booked_3_days_ago</span> <span class="o">=</span> <span class="n">policies</span><span class="p">[</span><span class="s2">"Days Since Booking"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">3</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cost_multiple_of_100</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Cost"</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="n">i</span> <span class="o">*</span> <span class="mi">100</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">284</span><span class="p">)]</span>
 </pre></div>
 </div>
 <p>Use the <code class="docutils literal notranslate"><span class="pre">!=</span></code> operator to select records
 where this numeric variable does not equal the given value.
 If multiple values are given, it must not be equal to any of them.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">some_profit</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Profit&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">waiting_more_than_week</span> <span class="o">=</span> <span class="n">journeys</span><span class="p">[</span><span class="s2">&quot;Days Waiting&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="nb">range</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">some_profit</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Profit"</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">waiting_more_than_week</span> <span class="o">=</span> <span class="n">journeys</span><span class="p">[</span><span class="s2">"Days Waiting"</span><span class="p">]</span> <span class="o">!=</span> <span class="nb">range</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Use the <code class="docutils literal notranslate"><span class="pre">&lt;=</span></code> operator to select records
 where this numeric variable is less than or equal to the given value.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">premium_up_to_25</span> <span class="o">=</span> <span class="n">policies</span><span class="p">[</span><span class="s2">&quot;Premium&quot;</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">25</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">premium_up_to_25</span> <span class="o">=</span> <span class="n">policies</span><span class="p">[</span><span class="s2">"Premium"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">25</span>
 </pre></div>
 </div>
 <p>Use the <code class="docutils literal notranslate"><span class="pre">&gt;=</span></code> operator to select records
 where this numeric variable is greater than or equal to the given value.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">high_profit</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Profit&quot;</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">1000</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">high_profit</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Profit"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">1000</span>
 </pre></div>
 </div>
 <p>Use the <code class="docutils literal notranslate"><span class="pre">&lt;</span></code> operator to select records
 where this numeric variable is strictly less than the given value.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">visit_shorter_than_minute</span> <span class="o">=</span> <span class="n">web_visits</span><span class="p">[</span><span class="s2">&quot;Duration&quot;</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">60</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">visit_shorter_than_minute</span> <span class="o">=</span> <span class="n">web_visits</span><span class="p">[</span><span class="s2">"Duration"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">60</span>
 </pre></div>
 </div>
 <p>Use the <code class="docutils literal notranslate"><span class="pre">&gt;</span></code> operator to select records
 where this numeric variable is strictly greater than the given value.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">more_than_4_weeks_to_travel</span> <span class="o">=</span> <span class="n">policies</span><span class="p">[</span><span class="s2">&quot;Days Until Travel&quot;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">28</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">more_than_4_weeks_to_travel</span> <span class="o">=</span> <span class="n">policies</span><span class="p">[</span><span class="s2">"Days Until Travel"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">28</span>
 </pre></div>
 </div>
 <div class="admonition warning">
@@ -432,7 +432,7 @@ where this numeric variable is strictly greater than the given value.</p>
 <p>You <strong>cannot</strong> use two comparison operators at once,
 for example, to try to pick values bounded within a range on either side.
 So the following code <strong>will not</strong> have the desired effect:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cost_between_50_100</span> <span class="o">=</span> <span class="mi">50</span> <span class="o">&lt;=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Cost&quot;</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">100</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cost_between_50_100</span> <span class="o">=</span> <span class="mi">50</span> <span class="o">&lt;=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Cost"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">100</span>
 </pre></div>
 </div>
 <p>See the <a class="reference internal" href="#operator-chaining"><span class="std std-ref">Operator chaining</span></a> section below for more details.</p>
@@ -635,41 +635,41 @@ to <em>exclude</em> from the selection (default is <cite>True</cite>)</p></li>
 <p>Use the equals operator <code class="docutils literal notranslate"><span class="pre">==</span></code> to select records
 where this text variable equals the given value.
 If multiple values are given, it must be equal to one of them.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">smiths</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;Surname&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;Smith&quot;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">royal</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;Surname&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="s2">&quot;King&quot;</span><span class="p">,</span> <span class="s2">&quot;Queen&quot;</span><span class="p">,</span> <span class="s2">&quot;Prince&quot;</span><span class="p">,</span> <span class="s2">&quot;Princess&quot;</span><span class="p">]</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">smiths</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"Surname"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Smith"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">royal</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"Surname"</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"King"</span><span class="p">,</span> <span class="s2">"Queen"</span><span class="p">,</span> <span class="s2">"Prince"</span><span class="p">,</span> <span class="s2">"Princess"</span><span class="p">]</span>
 </pre></div>
 </div>
 <p>Use the ‘not equals’ operator <code class="docutils literal notranslate"><span class="pre">!=</span></code> to select records
 where this text variable does not equal the given value.
 If multiple values are given, it must not be equal to any of them.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">not_s</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;Initial&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">&quot;S&quot;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">consonant</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;Initial&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="nb">list</span><span class="p">(</span><span class="s2">&quot;AEIOU&quot;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">not_s</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"Initial"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"S"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">consonant</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"Initial"</span><span class="p">]</span> <span class="o">!=</span> <span class="nb">list</span><span class="p">(</span><span class="s2">"AEIOU"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Use the <code class="docutils literal notranslate"><span class="pre">&lt;</span></code> operator to select records
 where this text variable is alphabetically before the given value.
 This operation is case-insensitive.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">first_half_of_alphabet</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;Initial&quot;</span><span class="p">]</span> <span class="o">&lt;</span> <span class="s2">&quot;N&quot;</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">first_half_of_alphabet</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"Initial"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="s2">"N"</span>
 </pre></div>
 </div>
 <p>Use the <code class="docutils literal notranslate"><span class="pre">&lt;=</span></code> operator to select records
 where this text variable is alphabetically before the given value,
 or equal to the value itself.
 This operation is case-insensitive.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">up_to_jones</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;Surname&quot;</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="s2">&quot;Jones&quot;</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">up_to_jones</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"Surname"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="s2">"Jones"</span>
 </pre></div>
 </div>
 <p>Use the <code class="docutils literal notranslate"><span class="pre">&gt;</span></code> operator to select records
 where this text variable is alphabetically after the given value.
 This operation is case-insensitive.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">after_t</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;Initial&quot;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="s2">&quot;T&quot;</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">after_t</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"Initial"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="s2">"T"</span>
 </pre></div>
 </div>
 <p>Use the <code class="docutils literal notranslate"><span class="pre">&gt;=</span></code> operator to select records
 where this text variable is alphabetically after the given value,
 or equal to the value itself.
 This operation is case-insensitive.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">smith_onwards</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;Surname&quot;</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="s2">&quot;Smith&quot;</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">smith_onwards</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"Surname"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="s2">"Smith"</span>
 </pre></div>
 </div>
 </section>
@@ -688,15 +688,15 @@ a FastStats <strong>Array</strong> variable.</p>
 <p>Use the equals operator <code class="docutils literal notranslate"><span class="pre">==</span></code> to select records
 where this array variable has the given value.
 If multiple values are given, it must have one of them.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">james_bond</span> <span class="o">=</span> <span class="n">households</span><span class="p">[</span><span class="s2">&quot;Car Make Code&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;ASM&quot;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">french_car</span> <span class="o">=</span> <span class="n">households</span><span class="p">[</span><span class="s2">&quot;Car Make Code&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="s2">&quot;CIT&quot;</span><span class="p">,</span> <span class="s2">&quot;PEU&quot;</span><span class="p">,</span> <span class="s2">&quot;REN&quot;</span><span class="p">]</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">james_bond</span> <span class="o">=</span> <span class="n">households</span><span class="p">[</span><span class="s2">"Car Make Code"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"ASM"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">french_car</span> <span class="o">=</span> <span class="n">households</span><span class="p">[</span><span class="s2">"Car Make Code"</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"CIT"</span><span class="p">,</span> <span class="s2">"PEU"</span><span class="p">,</span> <span class="s2">"REN"</span><span class="p">]</span>
 </pre></div>
 </div>
 <p>Use the ‘not equals’ operator <code class="docutils literal notranslate"><span class="pre">!=</span></code> to select records
 where this array variable does not have the given value.
 If multiple values are given, it must not have any of them.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">not_unclassified_car</span> <span class="o">=</span> <span class="n">households</span><span class="p">[</span><span class="s2">&quot;Car Make Code&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">&quot;  !&quot;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">not_f_car</span> <span class="o">=</span> <span class="n">households</span><span class="p">[</span><span class="s2">&quot;Car Make Code&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="p">[</span><span class="s2">&quot;FER&quot;</span><span class="p">,</span> <span class="s2">&quot;FIA&quot;</span><span class="p">,</span> <span class="s2">&quot;FOR&quot;</span><span class="p">]</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">not_unclassified_car</span> <span class="o">=</span> <span class="n">households</span><span class="p">[</span><span class="s2">"Car Make Code"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"  !"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">not_f_car</span> <span class="o">=</span> <span class="n">households</span><span class="p">[</span><span class="s2">"Car Make Code"</span><span class="p">]</span> <span class="o">!=</span> <span class="p">[</span><span class="s2">"FER"</span><span class="p">,</span> <span class="s2">"FIA"</span><span class="p">,</span> <span class="s2">"FOR"</span><span class="p">]</span>
 </pre></div>
 </div>
 </section>
@@ -715,17 +715,17 @@ a FastStats <strong>FlagArray</strong> variable.</p>
 <p>Use the equals operator <code class="docutils literal notranslate"><span class="pre">==</span></code> to select records
 where this flag array variable has the given value.
 If multiple values are given, it must have one of them.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">financial_times_reader</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;Newspapers&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;Financial Times&quot;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">tabloid_reader</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;Newspapers&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span>
-<span class="gp">... </span>    <span class="s2">&quot;Daily Express&quot;</span><span class="p">,</span> <span class="s2">&quot;The Sun&quot;</span><span class="p">,</span> <span class="s2">&quot;Daily Mirror&quot;</span><span class="p">,</span> <span class="s2">&quot;Daily Mail&quot;</span><span class="p">,</span> <span class="s2">&quot;Record&quot;</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">financial_times_reader</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"Newspapers"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Financial Times"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tabloid_reader</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"Newspapers"</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span>
+<span class="gp">... </span>    <span class="s2">"Daily Express"</span><span class="p">,</span> <span class="s2">"The Sun"</span><span class="p">,</span> <span class="s2">"Daily Mirror"</span><span class="p">,</span> <span class="s2">"Daily Mail"</span><span class="p">,</span> <span class="s2">"Record"</span>
 <span class="gp">... </span><span class="p">]</span>
 </pre></div>
 </div>
 <p>Use the ‘not equals’ operator <code class="docutils literal notranslate"><span class="pre">!=</span></code> to select records
 where this flag array variable does not have the given value.
 If multiple values are given, it must not have any of them.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">self_catering</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Facilities&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">&quot;Food&quot;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">cannot_contact</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;Contact Permission&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="p">[</span><span class="s2">&quot;EPS&quot;</span><span class="p">,</span> <span class="s2">&quot;MPS&quot;</span><span class="p">,</span> <span class="s2">&quot;TPS&quot;</span><span class="p">,</span> <span class="s2">&quot;FPS&quot;</span><span class="p">]</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">self_catering</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Facilities"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"Food"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cannot_contact</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"Contact Permission"</span><span class="p">]</span> <span class="o">!=</span> <span class="p">[</span><span class="s2">"EPS"</span><span class="p">,</span> <span class="s2">"MPS"</span><span class="p">,</span> <span class="s2">"TPS"</span><span class="p">,</span> <span class="s2">"FPS"</span><span class="p">]</span>
 </pre></div>
 </div>
 </section>
@@ -768,8 +768,8 @@ a FastStats <strong>Date</strong> variable.</p>
 where this date variable is the given date.
 If multiple dates are given, it must be one of them.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">christmas_day_2018</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Booking Date&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">date</span><span class="p">(</span><span class="mi">2018</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">25</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">valentines_day</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Travel Date&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">christmas_day_2018</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Booking Date"</span><span class="p">]</span> <span class="o">==</span> <span class="n">date</span><span class="p">(</span><span class="mi">2018</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">25</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">valentines_day</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Travel Date"</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span>
 <span class="gp">... </span>    <span class="n">date</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">14</span><span class="p">)</span> <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2016</span><span class="p">,</span> <span class="mi">2023</span><span class="p">)</span>
 <span class="gp">... </span><span class="p">]</span>
 </pre></div>
@@ -777,8 +777,8 @@ If multiple dates are given, it must be one of them.</p>
 <p>Use the equals operator <code class="docutils literal notranslate"><span class="pre">!=</span></code> to select records
 where this date variable is not the given date.
 If multiple dates are given, it must not be any of them.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">not_new_years_day_2020</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Travel Date&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="n">date</span><span class="p">(</span><span class="mi">2020</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">not_easter</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Travel Date&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="p">[</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">not_new_years_day_2020</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Travel Date"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">date</span><span class="p">(</span><span class="mi">2020</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">not_easter</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Travel Date"</span><span class="p">]</span> <span class="o">!=</span> <span class="p">[</span>
 <span class="gp">... </span>    <span class="n">date</span><span class="p">(</span><span class="mi">2016</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">27</span><span class="p">)</span>
 <span class="gp">... </span>    <span class="n">date</span><span class="p">(</span><span class="mi">2017</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span>
 <span class="gp">... </span>    <span class="n">date</span><span class="p">(</span><span class="mi">2018</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
@@ -791,13 +791,13 @@ If multiple dates are given, it must not be any of them.</p>
 </div>
 <p>Use the <code class="docutils literal notranslate"><span class="pre">&lt;=</span></code> operator to select records
 where this date variable is before the given date (or is the date itself).</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bookings_before_2019</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Booking Date&quot;</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">date</span><span class="p">(</span><span class="mi">2018</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">31</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bookings_before_2019</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Booking Date"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">date</span><span class="p">(</span><span class="mi">2018</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">31</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Use the <code class="docutils literal notranslate"><span class="pre">&gt;=</span></code> operator to select records
 where this date variable is after the given date (or is the date itself).</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">dateutil.relativedelta</span><span class="w"> </span><span class="kn">import</span> <span class="n">relativedelta</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">under_30</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;DOB&quot;</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">date</span><span class="o">.</span><span class="n">today</span><span class="p">()</span> <span class="o">-</span> <span class="n">relativedelta</span><span class="p">(</span><span class="n">years</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">under_30</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"DOB"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">date</span><span class="o">.</span><span class="n">today</span><span class="p">()</span> <span class="o">-</span> <span class="n">relativedelta</span><span class="p">(</span><span class="n">years</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="admonition warning">
@@ -805,7 +805,7 @@ where this date variable is after the given date (or is the date itself).</p>
 <p>You <strong>cannot</strong> use two comparison operators at once,
 for example, to try to pick values bounded within a range on either side.
 So the following code <strong>will not</strong> have the desired effect:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">summer_holiday_2019</span> <span class="o">=</span> <span class="n">date</span><span class="p">(</span><span class="mi">2019</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Travel Date&quot;</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">date</span><span class="p">(</span><span class="mi">2019</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">31</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">summer_holiday_2019</span> <span class="o">=</span> <span class="n">date</span><span class="p">(</span><span class="mi">2019</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Travel Date"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">date</span><span class="p">(</span><span class="mi">2019</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">31</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>See the <a class="reference internal" href="#operator-chaining"><span class="std std-ref">Operator chaining</span></a> section below for more details.</p>
@@ -826,7 +826,7 @@ a FastStats <strong>DateTime</strong> variable.</p>
 <p>Use the <code class="docutils literal notranslate"><span class="pre">&lt;=</span></code> operator to select records
 where this datetime variable is before the given datetime
 (or is the datetime itself).</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">before_4pm_halloween_2019</span> <span class="o">=</span> <span class="n">web_visits</span><span class="p">[</span><span class="s2">&quot;wvTime&quot;</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">datetime</span><span class="p">(</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">before_4pm_halloween_2019</span> <span class="o">=</span> <span class="n">web_visits</span><span class="p">[</span><span class="s2">"wvTime"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">datetime</span><span class="p">(</span>
 <span class="gp">... </span>    <span class="mi">2019</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">31</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">59</span><span class="p">,</span> <span class="mi">59</span>
 <span class="gp">... </span><span class="p">)</span>
 </pre></div>
@@ -834,7 +834,7 @@ where this datetime variable is before the given datetime
 <p>Use the <code class="docutils literal notranslate"><span class="pre">&gt;=</span></code> operator to select records
 where this datetime variable is after the given datetime
 (or is the datetime itself).</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">after_july_2016</span> <span class="o">=</span> <span class="n">communications</span><span class="p">[</span><span class="s2">&quot;cmCommDt&quot;</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">datetime</span><span class="p">(</span><span class="mi">2016</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">after_july_2016</span> <span class="o">=</span> <span class="n">communications</span><span class="p">[</span><span class="s2">"cmCommDt"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">datetime</span><span class="p">(</span><span class="mi">2016</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="admonition warning">
@@ -842,7 +842,7 @@ where this datetime variable is after the given datetime
 <p>You <strong>cannot</strong> use two comparison operators at once,
 for example, to try to pick values bounded within a range on either side.
 So the following code <strong>will not</strong> have the desired effect:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">during_webinar</span> <span class="o">=</span> <span class="n">datetime</span><span class="p">(</span><span class="mi">2019</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">web_visits</span><span class="p">[</span><span class="s2">&quot;wvTime&quot;</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">datetime</span><span class="p">(</span><span class="mi">2019</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">during_webinar</span> <span class="o">=</span> <span class="n">datetime</span><span class="p">(</span><span class="mi">2019</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">web_visits</span><span class="p">[</span><span class="s2">"wvTime"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">datetime</span><span class="p">(</span><span class="mi">2019</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>See the <a class="reference internal" href="#operator-chaining"><span class="std std-ref">Operator chaining</span></a> section below for more details.</p>
@@ -871,7 +871,7 @@ but is particularly relevant for those types that support the operators
 <p>You <strong>cannot</strong> use two comparison operators at once,
 for example, to try to pick values bounded within a range on either side.
 So the following code <strong>will not</strong> have the desired effect:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">born_in_1990</span> <span class="o">=</span> <span class="n">date</span><span class="p">(</span><span class="mi">1990</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;DOB&quot;</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">date</span><span class="p">(</span><span class="mi">1990</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">31</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">born_in_1990</span> <span class="o">=</span> <span class="n">date</span><span class="p">(</span><span class="mi">1990</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"DOB"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">date</span><span class="p">(</span><span class="mi">1990</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">31</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Python <em>does</em> normally support this ‘operator chaining’ syntax
@@ -881,7 +881,7 @@ for creating selections.</p>
 <p>In this example, because of the way <a class="reference external" href="https://realpython.com/python-operators-expressions/#chained-comparisons">operator chaining</a>
 and short-circuit evaluation work,
 this ends up being equivalent to just the right-hand part of the expression:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">born_in_1990</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;DOB&quot;</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">date</span><span class="p">(</span><span class="mi">1990</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">31</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">born_in_1990</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"DOB"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">date</span><span class="p">(</span><span class="mi">1990</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">31</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>

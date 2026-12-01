@@ -6,15 +6,15 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>1. Connecting to your FastStats system &mdash; py-apteco 0.8.2 documentation</title>
+  <title>1. Connecting to your FastStats system &mdash; py-apteco 0.9.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=f0e53977" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=dbee5847"></script>
+      <script src="../_static/documentation_options.js?v=39bb1c6d"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/js/theme.js"></script>
@@ -112,22 +112,20 @@ with the following credentials as arguments:</p>
 <li><p><strong>Username</strong>: your username (the same as you use to log in to Orbit)</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">apteco</span><span class="w"> </span><span class="kn">import</span> <span class="n">login</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">my_session</span> <span class="o">=</span> <span class="n">login</span><span class="p">(</span><span class="s2">&quot;https://my-site.com/OrbitAPI&quot;</span><span class="p">,</span> <span class="s2">&quot;my_data_view&quot;</span><span class="p">,</span> <span class="s2">&quot;my_system&quot;</span><span class="p">,</span> <span class="s2">&quot;jdoe&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">my_session</span> <span class="o">=</span> <span class="n">login</span><span class="p">(</span><span class="s2">"https://my-site.com/OrbitAPI"</span><span class="p">,</span> <span class="s2">"my_data_view"</span><span class="p">,</span> <span class="s2">"my_system"</span><span class="p">,</span> <span class="s2">"jdoe"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>If you’re working in the terminal, you’ll be asked to enter your password,
 which won’t be visible as you type it.
-If Python can’t prevent your password from appearing like this,
-or if you’re running an application,
-a pop-up password entry box will appear for you to use instead.
-This might appear in the background,
-so check your taskbar for a new window if nothing seems to be happening.</p>
+If Python can’t hide your password like this,
+it will warn you that your password may be displayed as you type it.
+In a Jupyter notebook, the notebook will ask for your password instead.</p>
 <p>If you don’t want to enter your password every time,
 there is also a <code class="xref py py-func docutils literal notranslate"><span class="pre">login_with_password()</span></code> function which takes your password
 as a fifth argument:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">apteco</span><span class="w"> </span><span class="kn">import</span> <span class="n">login_with_password</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">my_session</span> <span class="o">=</span> <span class="n">login_with_password</span><span class="p">(</span>
-<span class="gp">... </span>    <span class="s2">&quot;https://my-site.com/OrbitAPI&quot;</span><span class="p">,</span> <span class="s2">&quot;my_data_view&quot;</span><span class="p">,</span> <span class="s2">&quot;my_system&quot;</span><span class="p">,</span> <span class="s2">&quot;jdoe&quot;</span><span class="p">,</span> <span class="s2">&quot;password&quot;</span>
+<span class="gp">... </span>    <span class="s2">"https://my-site.com/OrbitAPI"</span><span class="p">,</span> <span class="s2">"my_data_view"</span><span class="p">,</span> <span class="s2">"my_system"</span><span class="p">,</span> <span class="s2">"jdoe"</span><span class="p">,</span> <span class="s2">"password"</span>
 <span class="gp">... </span><span class="p">)</span>
 </pre></div>
 </div>
@@ -144,8 +142,8 @@ you can inspect the information about the FastStats system
 the session is connected to:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sys_info</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">system_info</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span>
-<span class="gp">... </span>    <span class="sa">f</span><span class="s2">&quot;Connected to </span><span class="si">{</span><span class="n">sys_info</span><span class="o">.</span><span class="n">description</span><span class="si">}</span><span class="s2">&quot;</span>
-<span class="gp">... </span>    <span class="sa">f</span><span class="s2">&quot;, built on </span><span class="si">{</span><span class="n">sys_info</span><span class="o">.</span><span class="n">build_date</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">&#39;</span><span class="si">%d</span><span class="s1"> %B %Y at </span><span class="si">%X</span><span class="s1">&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2">.&quot;</span>
+<span class="gp">... </span>    <span class="sa">f</span><span class="s2">"Connected to </span><span class="si">{</span><span class="n">sys_info</span><span class="o">.</span><span class="n">description</span><span class="si">}</span><span class="s2">"</span>
+<span class="gp">... </span>    <span class="sa">f</span><span class="s2">", built on </span><span class="si">{</span><span class="n">sys_info</span><span class="o">.</span><span class="n">build_date</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">'</span><span class="si">%d</span><span class="s1"> %B %Y at </span><span class="si">%X</span><span class="s1">'</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span>
 <span class="gp">... </span><span class="p">)</span>
 <span class="gp">...</span>
 <span class="go">Connected to Holidays Demo Database, built on 27 November 2019 at 15:57:24.</span>

@@ -6,15 +6,15 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Data Grid &mdash; py-apteco 0.8.2 documentation</title>
+  <title>Data Grid &mdash; py-apteco 0.9.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=f0e53977" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=dbee5847"></script>
+      <script src="../../_static/documentation_options.js?v=39bb1c6d"></script>
       <script src="../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/js/theme.js"></script>
@@ -127,11 +127,11 @@ and so is currently subject to a couple of limitations:</p>
 <section id="basic-use">
 <h2>Basic use<a class="headerlink" href="#basic-use" title="Link to this heading"></a></h2>
 <p>Setting up variables:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bookings</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">&quot;Bookings&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">urn</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Booking URN&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">dest</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Destination&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">trav</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Travel Date&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">cost</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Cost&quot;</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bookings</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">"Bookings"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">urn</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Booking URN"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dest</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Destination"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">trav</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Travel Date"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cost</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Cost"</span><span class="p">]</span>
 </pre></div>
 </div>
 <p>Creating a data grid:</p>
@@ -157,7 +157,7 @@ and so is currently subject to a couple of limitations:</p>
 </pre></div>
 </div>
 <p>Using a base selection to filter the records:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sweden</span> <span class="o">=</span> <span class="n">dest</span> <span class="o">==</span> <span class="s2">&quot;29&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sweden</span> <span class="o">=</span> <span class="n">dest</span> <span class="o">==</span> <span class="s2">"29"</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">sweden_datagrid</span> <span class="o">=</span> <span class="n">sweden</span><span class="o">.</span><span class="n">datagrid</span><span class="p">([</span><span class="n">urn</span><span class="p">,</span> <span class="n">dest</span><span class="p">,</span> <span class="n">trav</span><span class="p">,</span> <span class="n">cost</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">sweden_df</span> <span class="o">=</span> <span class="n">sweden_datagrid</span><span class="o">.</span><span class="n">to_df</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">sweden_df</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
@@ -170,10 +170,10 @@ and so is currently subject to a couple of limitations:</p>
 </pre></div>
 </div>
 <p>Using a base selection from a different table:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">households</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">&quot;Households&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">town</span> <span class="o">=</span> <span class="n">households</span><span class="p">[</span><span class="s2">&quot;Town&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">postcode</span> <span class="o">=</span> <span class="n">households</span><span class="p">[</span><span class="s2">&quot;Postcode&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">manchester</span> <span class="o">=</span> <span class="n">households</span><span class="p">[</span><span class="s2">&quot;Region&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;13&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">households</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">"Households"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">town</span> <span class="o">=</span> <span class="n">households</span><span class="p">[</span><span class="s2">"Town"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">postcode</span> <span class="o">=</span> <span class="n">households</span><span class="p">[</span><span class="s2">"Postcode"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">manchester</span> <span class="o">=</span> <span class="n">households</span><span class="p">[</span><span class="s2">"Region"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"13"</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">manc_datagrid</span> <span class="o">=</span> <span class="n">manchester</span><span class="o">.</span><span class="n">datagrid</span><span class="p">([</span><span class="n">urn</span><span class="p">,</span> <span class="n">dest</span><span class="p">,</span> <span class="n">trav</span><span class="p">,</span> <span class="n">cost</span><span class="p">,</span> <span class="n">town</span><span class="p">,</span> <span class="n">postcode</span><span class="p">],</span> <span class="n">table</span><span class="o">=</span><span class="n">bookings</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">manc_df</span> <span class="o">=</span> <span class="n">manc_datagrid</span><span class="o">.</span><span class="n">to_df</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">manc_df</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
@@ -273,11 +273,11 @@ or native Python type</p></li>
 <li><p>Selector variable columns contain strings of the category descriptions</p></li>
 </ul>
 </div></blockquote>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pol_num</span> <span class="o">=</span> <span class="n">policies</span><span class="p">[</span><span class="s2">&quot;Policy Number&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">premium</span> <span class="o">=</span> <span class="n">policies</span><span class="p">[</span><span class="s2">&quot;Premium&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">cover</span> <span class="o">=</span> <span class="n">policies</span><span class="p">[</span><span class="s2">&quot;Cover&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">dob</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;DOB&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">postcode</span> <span class="o">=</span> <span class="n">households</span><span class="p">[</span><span class="s2">&quot;Postcode&quot;</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pol_num</span> <span class="o">=</span> <span class="n">policies</span><span class="p">[</span><span class="s2">"Policy Number"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">premium</span> <span class="o">=</span> <span class="n">policies</span><span class="p">[</span><span class="s2">"Premium"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cover</span> <span class="o">=</span> <span class="n">policies</span><span class="p">[</span><span class="s2">"Cover"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dob</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"DOB"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">postcode</span> <span class="o">=</span> <span class="n">households</span><span class="p">[</span><span class="s2">"Postcode"</span><span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">policies_datagrid</span> <span class="o">=</span> <span class="n">policies</span><span class="o">.</span><span class="n">datagrid</span><span class="p">([</span><span class="n">pol_num</span><span class="p">,</span> <span class="n">premium</span><span class="p">,</span> <span class="n">cover</span><span class="p">,</span> <span class="n">dob</span><span class="p">,</span> <span class="n">postcode</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">policies_datagrid</span><span class="o">.</span><span class="n">to_df</span><span class="p">()</span>
 <span class="go">    Policy Number  Premium        Cover         DOB  Postcode</span>

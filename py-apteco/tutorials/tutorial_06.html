@@ -6,15 +6,15 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>6. Combining selections using logic &mdash; py-apteco 0.8.2 documentation</title>
+  <title>6. Combining selections using logic &mdash; py-apteco 0.9.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=f0e53977" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=dbee5847"></script>
+      <script src="../_static/documentation_options.js?v=39bb1c6d"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/js/theme.js"></script>
@@ -106,8 +106,8 @@ and how to use various types of logic in the process.</p>
 but we can combine these to create selections with multiple conditions.</p>
 <p>We simply use the Python <cite>bitwise and</cite> operator <code class="docutils literal notranslate"><span class="pre">&amp;</span></code>
 to combine two parts into one selection:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sweden</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Destination&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;29&quot;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">at_least_2k</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Cost&quot;</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">2000</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sweden</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Destination"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"29"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">at_least_2k</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Cost"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">2000</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">expensive_sweden</span> <span class="o">=</span> <span class="n">sweden</span> <span class="o">&amp;</span> <span class="n">at_least_2k</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">expensive_sweden</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
 <span class="go">632</span>
@@ -118,8 +118,8 @@ in the FastStats application:
 a record (in this case, a booking) must match both conditions to be selected.</p>
 <p>In a similar way, you can use the <cite>bitwise or</cite> operator <code class="docutils literal notranslate"><span class="pre">|</span></code>
 to combine selections using <strong>OR</strong> logic:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">student</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;Occupation&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;4&quot;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">under_21</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;DOB&quot;</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">date</span><span class="o">.</span><span class="n">today</span><span class="p">()</span> <span class="o">-</span> <span class="n">relativedelta</span><span class="p">(</span><span class="n">years</span><span class="o">=</span><span class="mi">21</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">student</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"Occupation"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"4"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">under_21</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"DOB"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">date</span><span class="o">.</span><span class="n">today</span><span class="p">()</span> <span class="o">-</span> <span class="n">relativedelta</span><span class="p">(</span><span class="n">years</span><span class="o">=</span><span class="mi">21</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">eligible_for_discount</span> <span class="o">=</span> <span class="n">student</span> <span class="o">|</span> <span class="n">under_21</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">eligible_for_discount</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
 <span class="go">188364</span>
@@ -135,8 +135,8 @@ Using the <code class="docutils literal notranslate"><span class="pre">and</span
 <a class="reference internal" href="tutorial_05.html#tutorial-operator-chaining-warning"><span class="std std-ref">example from the previous part</span></a>,
 here’s how we can create a selection with values in a range bounded on both sides:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">born_in_1990</span> <span class="o">=</span> <span class="p">(</span>
-<span class="gp">... </span>    <span class="p">(</span><span class="n">people</span><span class="p">[</span><span class="s2">&quot;DOB&quot;</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">date</span><span class="p">(</span><span class="mi">1990</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
-<span class="gp">... </span>    <span class="o">&amp;</span> <span class="p">(</span><span class="n">people</span><span class="p">[</span><span class="s2">&quot;DOB&quot;</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">date</span><span class="p">(</span><span class="mi">1990</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">31</span><span class="p">))</span>
+<span class="gp">... </span>    <span class="p">(</span><span class="n">people</span><span class="p">[</span><span class="s2">"DOB"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">date</span><span class="p">(</span><span class="mi">1990</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<span class="gp">... </span>    <span class="o">&amp;</span> <span class="p">(</span><span class="n">people</span><span class="p">[</span><span class="s2">"DOB"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">date</span><span class="p">(</span><span class="mi">1990</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">31</span><span class="p">))</span>
 <span class="gp">... </span><span class="p">)</span>
 </pre></div>
 </div>
@@ -145,7 +145,7 @@ here’s how we can create a selection with values in a range bounded on both si
 <h2>Negating a clause<a class="headerlink" href="#negating-a-clause" title="Link to this heading"></a></h2>
 <p>To exclude a selection from the final count,
 you can use the <cite>bitwise not</cite> operator <code class="docutils literal notranslate"><span class="pre">~</span></code> to apply <strong>NOT</strong> logic to it:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">high_earners</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;Income&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">02</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">12</span><span class="p">))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">high_earners</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"Income"</span><span class="p">]</span> <span class="o">==</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">02</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">12</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">low_mid_earners</span> <span class="o">=</span> <span class="o">~</span><span class="n">high_earners</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">low_mid_earners</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
 <span class="go">1149439</span>
@@ -173,13 +173,13 @@ Using the <code class="docutils literal notranslate"><span class="pre">not</span
 <h2>Joining across different tables<a class="headerlink" href="#joining-across-different-tables" title="Link to this heading"></a></h2>
 <p>The previous examples joined a pair of clauses from the <em>same</em> table,
 but you can also combine clauses from <em>different</em> tables:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">high_earners</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;Income&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">02</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">12</span><span class="p">))</span>  <span class="c1"># people selection</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">at_least_2k</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Cost&quot;</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">2000</span>  <span class="c1"># bookings selection</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">high_earners</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"Income"</span><span class="p">]</span> <span class="o">==</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">02</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">12</span><span class="p">))</span>  <span class="c1"># people selection</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">at_least_2k</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Cost"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">2000</span>  <span class="c1"># bookings selection</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">high_affordability</span> <span class="o">=</span> <span class="n">high_earners</span> <span class="o">|</span> <span class="n">at_least_2k</span>  <span class="c1"># will resolve to people</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">high_affordability</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
 <span class="go">56096</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">high_affordability</span><span class="o">.</span><span class="n">table_name</span>
-<span class="go">&#39;People&#39;</span>
+<span class="go">'People'</span>
 </pre></div>
 </div>
 <p>When combining clauses from different tables

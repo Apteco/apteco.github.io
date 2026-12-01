@@ -6,15 +6,15 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3. Creating simple selections &mdash; py-apteco 0.8.2 documentation</title>
+  <title>3. Creating simple selections &mdash; py-apteco 0.9.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=f0e53977" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=dbee5847"></script>
+      <script src="../_static/documentation_options.js?v=39bb1c6d"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/js/theme.js"></script>
@@ -103,14 +103,14 @@ involving one variable and a chosen value or set of values.</p>
 <h2>Making a simple selection<a class="headerlink" href="#making-a-simple-selection" title="Link to this heading"></a></h2>
 <p>Selections can be built using <a class="reference internal" href="../reference/topics/variables.html#Variable" title="Variable"><code class="xref py py-class docutils literal notranslate"><span class="pre">Variable</span></code></a> objects
 with the Python equality operator <code class="docutils literal notranslate"><span class="pre">==</span></code> to specify chosen values:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sweden</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Destination&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;29&quot;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sweden</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Destination"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"29"</span>
 </pre></div>
 </div>
 <p>Normally, the <code class="docutils literal notranslate"><span class="pre">==</span></code> operator would <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#comparisons">test for equality</a>
 and return either <code class="xref py py-const docutils literal notranslate"><span class="pre">True</span></code> or <code class="xref py py-const docutils literal notranslate"><span class="pre">False</span></code>.
 However, in <strong>py-apteco</strong> it is a shortcut for creating a selection:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="n">sweden</span><span class="p">)</span>
-<span class="go">&lt;class &#39;apteco.query.SelectorClause&#39;&gt;</span>
+<span class="go">&lt;class 'apteco.query.SelectorClause'&gt;</span>
 </pre></div>
 </div>
 <p>You can then get a count of the selection by calling the <a class="reference internal" href="../reference/topics/selections.html#count" title="count"><code class="xref py py-meth docutils literal notranslate"><span class="pre">count()</span></code></a> method on it:</p>
@@ -132,7 +132,7 @@ and the single <code class="docutils literal notranslate"><span class="pre">=</s
 <section id="specifying-multiple-values">
 <h2>Specifying multiple values<a class="headerlink" href="#specifying-multiple-values" title="Link to this heading"></a></h2>
 <p>You can specify multiple values by using a list:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">france_or_germany_bookings</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">&quot;Destination&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="s2">&quot;06&quot;</span><span class="p">,</span> <span class="s2">&quot;07&quot;</span><span class="p">]</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">france_or_germany_bookings</span> <span class="o">=</span> <span class="n">bookings</span><span class="p">[</span><span class="s2">"Destination"</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"06"</span><span class="p">,</span> <span class="s2">"07"</span><span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">france_or_germany_bookings</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
 <span class="go">985734</span>
 </pre></div>
@@ -140,10 +140,10 @@ and the single <code class="docutils literal notranslate"><span class="pre">=</s
 <p id="high-earners-example">In fact, you can use any Python <cite>iterable</cite>, except for a string
 (which will be treated as a single value).
 Here is an example using a generator expression:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">people</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">&quot;People&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">high_earners</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;Income&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">02</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">12</span><span class="p">))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">people</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">"People"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">high_earners</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"Income"</span><span class="p">]</span> <span class="o">==</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">02</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">12</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">high_earners</span><span class="o">.</span><span class="n">values</span>
-<span class="go">[&#39;07&#39;, &#39;08&#39;, &#39;09&#39;, &#39;10&#39;, &#39;11&#39;]</span>
+<span class="go">['07', '08', '09', '10', '11']</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">high_earners</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
 <span class="go">7114</span>
 </pre></div>

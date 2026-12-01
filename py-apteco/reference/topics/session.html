@@ -6,15 +6,15 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Session &mdash; py-apteco 0.8.2 documentation</title>
+  <title>Session &mdash; py-apteco 0.9.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=f0e53977" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=dbee5847"></script>
+      <script src="../../_static/documentation_options.js?v=39bb1c6d"></script>
       <script src="../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/js/theme.js"></script>
@@ -127,24 +127,24 @@ without having to reconnect to the Apteco API.</p>
 <h2>Basic use<a class="headerlink" href="#basic-use" title="Link to this heading"></a></h2>
 <p>Logging in by entering your password in the terminal (it won’t be echoed):</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">apteco</span><span class="w"> </span><span class="kn">import</span> <span class="n">login</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">my_session</span> <span class="o">=</span> <span class="n">login</span><span class="p">(</span><span class="s2">&quot;https://orbit.my-site.com/OrbitAPI&quot;</span><span class="p">,</span> <span class="s2">&quot;my_data_view&quot;</span><span class="p">,</span> <span class="s2">&quot;my_system&quot;</span><span class="p">,</span> <span class="s2">&quot;jdoe&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">my_session</span> <span class="o">=</span> <span class="n">login</span><span class="p">(</span><span class="s2">"https://orbit.my-site.com/OrbitAPI"</span><span class="p">,</span> <span class="s2">"my_data_view"</span><span class="p">,</span> <span class="s2">"my_system"</span><span class="p">,</span> <span class="s2">"jdoe"</span><span class="p">)</span>
 <span class="go">Enter your password:</span>
 </pre></div>
 </div>
 <p>Logging in by giving your password in the function call:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">apteco</span><span class="w"> </span><span class="kn">import</span> <span class="n">login_with_password</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">my_session</span> <span class="o">=</span> <span class="n">login_with_password</span><span class="p">(</span>
-<span class="gp">... </span>    <span class="s2">&quot;https://orbit.my-site.com/OrbitAPI&quot;</span><span class="p">,</span>
-<span class="gp">... </span>    <span class="s2">&quot;my_data_view&quot;</span><span class="p">,</span>
-<span class="gp">... </span>    <span class="s2">&quot;my_system&quot;</span><span class="p">,</span>
-<span class="gp">... </span>    <span class="s2">&quot;jdoe&quot;</span><span class="p">,</span>
-<span class="gp">... </span>    <span class="s2">&quot;P@ssw0rd123!&quot;</span><span class="p">,</span>  <span class="c1"># Beware - password is visible in the code!</span>
+<span class="gp">... </span>    <span class="s2">"https://orbit.my-site.com/OrbitAPI"</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="s2">"my_data_view"</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="s2">"my_system"</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="s2">"jdoe"</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="s2">"P@ssw0rd123!"</span><span class="p">,</span>  <span class="c1"># Beware - password is visible in the code!</span>
 <span class="gp">... </span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Accessing tables and variables:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">people</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">&quot;People&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">cost</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="s2">&quot;Cost&quot;</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">people</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">"People"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cost</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="s2">"Cost"</span><span class="p">]</span>
 </pre></div>
 </div>
 <p>Serializing and deserializing the session:</p>
@@ -159,8 +159,9 @@ without having to reconnect to the Apteco API.</p>
 <section id="creating-a-session">
 <h3>Creating a session<a class="headerlink" href="#creating-a-session" title="Link to this heading"></a></h3>
 <p>To create a session, call the <a class="reference internal" href="#apteco.login" title="apteco.login"><code class="xref py py-func docutils literal notranslate"><span class="pre">login()</span></code></a> function with the appropriate credentials.
-You will then be asked to enter your password in the terminal (which won’t be echoed)
-or if this isn’t possible, a pop-up box will appear for it.
+You will then be asked to enter your password in the terminal (which won’t be echoed).
+If Python is unable to hide your password,
+it will warn you that your password may be displayed as you type it.
 To give your password directly instead, use the <a class="reference internal" href="#apteco.login_with_password" title="apteco.login_with_password"><code class="xref py py-func docutils literal notranslate"><span class="pre">login_with_password()</span></code></a> function
 which takes your password as an argument to the function call.</p>
 <p>Both these functions return an authenticated <code class="xref py py-class docutils literal notranslate"><span class="pre">Session</span></code> object
@@ -207,9 +208,9 @@ and can be called to log in to the Apteco API and return a <code class="xref py 
 </dd>
 </dl>
 <p>You will be asked to enter your password in the terminal.
-If you are not using a terminal,
-or Python is not able to prevent your password from being echoed,
-a pop-up box will be opened where you can enter your password instead.</p>
+If Python is not able to prevent your password from being echoed,
+it will warn you that your password may be displayed as you type it.
+In a Jupyter notebook, the notebook asks for your password instead.</p>
 </dd></dl>
 
 <dl class="py function">
@@ -322,7 +323,7 @@ for the FastStats system the object is connected to.</p>
 <dd><p>An object providing both list-like and dict-like access to tables.
 Tables can be looked up by name to retrieve their corresponding
 <code class="xref py py-class docutils literal notranslate"><span class="pre">Table</span></code> object:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">my_session</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">&quot;Communications&quot;</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">my_session</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">"Communications"</span><span class="p">]</span>
 <span class="go">&lt;apteco.tables.Table object at 0x0000020FC2E5A240&gt;</span>
 </pre></div>
 </div>
@@ -331,7 +332,7 @@ and iterate over them:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">my_session</span><span class="o">.</span><span class="n">tables</span><span class="p">)</span>
 <span class="go">9</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">table</span> <span class="ow">in</span> <span class="n">holidays</span><span class="o">.</span><span class="n">tables</span><span class="p">:</span>
-<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">table</span><span class="o">.</span><span class="n">total_records</span><span class="si">:</span><span class="s2">&gt;9,</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">table</span><span class="o">.</span><span class="n">plural</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">table</span><span class="o">.</span><span class="n">total_records</span><span class="si">:</span><span class="s2">&gt;9,</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">table</span><span class="o">.</span><span class="n">plural</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="gp">...</span>
 <span class="go">  742,565 Households</span>
 <span class="go">1,156,553 People</span>
@@ -349,9 +350,9 @@ and iterate over them:</p>
 <p>You may find it helpful to allocate commonly-used tables to Python variables
 at the beginning your script or interactive session
 for easier use and reference:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">households</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">&quot;Households&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">people</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">&quot;People&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">bookings</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">&quot;Bookings&quot;</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">households</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">"Households"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">people</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">"People"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">bookings</span> <span class="o">=</span> <span class="n">my_session</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">"Bookings"</span><span class="p">]</span>
 </pre></div>
 </div>
 </div>
@@ -370,7 +371,7 @@ on using table objects.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">master</span>
 <span class="go">&lt;apteco.session.Table object at 0x0000020FC2C9D400&gt;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">master</span><span class="o">.</span><span class="n">name</span>
-<span class="go">&#39;Households&#39;</span>
+<span class="go">'Households'</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -381,10 +382,10 @@ on using table objects.</p>
 <dd><p>An object providing both list-like and dict-like access to variables.
 Variables can be looked up by name or description to retrieve their
 corresponding <a class="reference internal" href="variables.html#Variable" title="Variable"><code class="xref py py-class docutils literal notranslate"><span class="pre">Variable</span></code></a> object:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">my_session</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="s2">&quot;peOccu&quot;</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">my_session</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="s2">"peOccu"</span><span class="p">]</span>
 <span class="go">&lt;apteco.variables.SelectorVariable object at 0x0000020FC2E83DD8&gt;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">my_session</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="s2">&quot;Destination&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">name</span>
-<span class="go">&#39;boDest&#39;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">my_session</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="s2">"Destination"</span><span class="p">]</span><span class="o">.</span><span class="n">name</span>
+<span class="go">'boDest'</span>
 </pre></div>
 </div>
 <div class="admonition note">
@@ -397,8 +398,8 @@ and you can also iterate over them:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">my_session</span><span class="o">.</span><span class="n">variables</span><span class="p">)</span>
 <span class="go">94</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">my_session</span><span class="o">.</span><span class="n">variables</span><span class="p">:</span>
-<span class="gp">... </span>    <span class="k">if</span> <span class="s2">&quot;date&quot;</span> <span class="ow">in</span> <span class="n">var</span><span class="o">.</span><span class="n">description</span><span class="o">.</span><span class="n">lower</span><span class="p">():</span>
-<span class="gp">... </span>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">var</span><span class="o">.</span><span class="n">name</span><span class="si">:</span><span class="s2">&gt;8</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">var</span><span class="o">.</span><span class="n">description</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="k">if</span> <span class="s2">"date"</span> <span class="ow">in</span> <span class="n">var</span><span class="o">.</span><span class="n">description</span><span class="o">.</span><span class="n">lower</span><span class="p">():</span>
+<span class="gp">... </span>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">var</span><span class="o">.</span><span class="n">name</span><span class="si">:</span><span class="s2">&gt;8</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">var</span><span class="o">.</span><span class="n">description</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="gp">...</span>
 <span class="go">  boDate: Booking Date</span>
 <span class="go">  boTrav: Travel Date</span>

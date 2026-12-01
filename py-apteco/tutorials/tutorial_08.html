@@ -6,15 +6,15 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>8. Creating Data Grids &mdash; py-apteco 0.8.2 documentation</title>
+  <title>8. Creating Data Grids &mdash; py-apteco 0.9.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=f0e53977" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=dbee5847"></script>
+      <script src="../_static/documentation_options.js?v=39bb1c6d"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/js/theme.js"></script>
@@ -107,11 +107,11 @@ and how to control what data is exported into them.</p>
 <p>We can use the <a class="reference internal" href="../reference/topics/tables.html#datagrid" title="datagrid"><code class="xref py py-meth docutils literal notranslate"><span class="pre">datagrid()</span></code></a> method on a table
 to create a data grid showing records from that table.
 We pass it a list of the FastStats variables we want to use as data grid columns:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pol_num</span> <span class="o">=</span> <span class="n">policies</span><span class="p">[</span><span class="s2">&quot;Policy Number&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">pol_date</span> <span class="o">=</span> <span class="n">policies</span><span class="p">[</span><span class="s2">&quot;Policy Date&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">premium</span> <span class="o">=</span> <span class="n">policies</span><span class="p">[</span><span class="s2">&quot;Premium&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">cover</span> <span class="o">=</span> <span class="n">policies</span><span class="p">[</span><span class="s2">&quot;Cover&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">days_to_travel</span> <span class="o">=</span> <span class="n">policies</span><span class="p">[</span><span class="s2">&quot;Days Until Travel&quot;</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pol_num</span> <span class="o">=</span> <span class="n">policies</span><span class="p">[</span><span class="s2">"Policy Number"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pol_date</span> <span class="o">=</span> <span class="n">policies</span><span class="p">[</span><span class="s2">"Policy Date"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">premium</span> <span class="o">=</span> <span class="n">policies</span><span class="p">[</span><span class="s2">"Premium"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cover</span> <span class="o">=</span> <span class="n">policies</span><span class="p">[</span><span class="s2">"Cover"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">days_to_travel</span> <span class="o">=</span> <span class="n">policies</span><span class="p">[</span><span class="s2">"Days Until Travel"</span><span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">datagrid</span> <span class="o">=</span> <span class="n">policies</span><span class="o">.</span><span class="n">datagrid</span><span class="p">([</span><span class="n">pol_num</span><span class="p">,</span> <span class="n">pol_date</span><span class="p">,</span> <span class="n">premium</span><span class="p">,</span> <span class="n">cover</span><span class="p">,</span> <span class="n">days_to_travel</span><span class="p">])</span>
 </pre></div>
 </div>
@@ -138,7 +138,7 @@ using the <code class="xref py py-meth docutils literal notranslate"><span class
 <p>Where possible, the <code class="xref py py-meth docutils literal notranslate"><span class="pre">to_df()</span></code> method will convert the raw data
 to the corresponding native data types:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">df</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
-<span class="go">&lt;class &#39;pandas.core.frame.DataFrame&#39;&gt;</span>
+<span class="go">&lt;class 'pandas.core.frame.DataFrame'&gt;</span>
 <span class="go">RangeIndex: 1000 entries, 0 to 999</span>
 <span class="go">Data columns (total 5 columns):</span>
 <span class="go"> #   Column             Non-Null Count  Dtype</span>
@@ -157,9 +157,9 @@ to the corresponding native data types:</p>
 so these are stored as ordinary Python objects.
 However if we select an individual string or date from the DataFrame
 we can see that it’s a native <code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code> or <code class="xref py py-class docutils literal notranslate"><span class="pre">datetime.date</span></code>:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="s2">&quot;Cover&quot;</span><span class="p">]</span>
-<span class="go">&#39;Multi Trip&#39;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="s2">&quot;Policy Date&quot;</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="s2">"Cover"</span><span class="p">]</span>
+<span class="go">'Multi Trip'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="s2">"Policy Date"</span><span class="p">]</span>
 <span class="go">datetime.date(2018, 10, 7)</span>
 </pre></div>
 </div>
@@ -167,8 +167,8 @@ we can see that it’s a native <code class="xref py py-class docutils literal n
 except for Array and Flag Array variables.
 As in FastStats, you can also use variables from parent or ancestor tables,
 but not child or descendant tables:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">occu</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;Occupation&quot;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">town</span> <span class="o">=</span> <span class="n">households</span><span class="p">[</span><span class="s2">&quot;Town&quot;</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">occu</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"Occupation"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">town</span> <span class="o">=</span> <span class="n">households</span><span class="p">[</span><span class="s2">"Town"</span><span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">mixed_tables_datagrid</span> <span class="o">=</span> <span class="n">policies</span><span class="o">.</span><span class="n">datagrid</span><span class="p">([</span><span class="n">pol_num</span><span class="p">,</span> <span class="n">premium</span><span class="p">,</span> <span class="n">occu</span><span class="p">,</span> <span class="n">cover</span><span class="p">,</span> <span class="n">town</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">mixed_tables_datagrid</span><span class="o">.</span><span class="n">to_df</span><span class="p">()</span>
 <span class="go">    Policy Number  Premium        Cover       Occupation                 Town</span>
@@ -233,7 +233,7 @@ if there are fewer records available.</p>
 <h2>Applying a selection<a class="headerlink" href="#applying-a-selection" title="Link to this heading"></a></h2>
 <p>You can filter the records shown in the data grid by applying a selection to it
 using the <cite>selection</cite> parameter:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">multi_trip</span> <span class="o">=</span> <span class="n">policies</span><span class="p">[</span><span class="s2">&quot;Cover&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;4&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">multi_trip</span> <span class="o">=</span> <span class="n">policies</span><span class="p">[</span><span class="s2">"Cover"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"4"</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">multi_trip_datagrid</span> <span class="o">=</span> <span class="n">policies</span><span class="o">.</span><span class="n">datagrid</span><span class="p">(</span><span class="n">columns</span><span class="p">,</span> <span class="n">selection</span><span class="o">=</span><span class="n">multi_trip</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">multi_trip_datagrid</span><span class="o">.</span><span class="n">to_df</span><span class="p">()</span>
 <span class="go">    Policy Number  Premium       Occupation       Cover              Town</span>
@@ -280,7 +280,7 @@ the table for the data grid is automatically set as the selection’s table.</p>
 <h2>Applying a selection from a different table<a class="headerlink" href="#applying-a-selection-from-a-different-table" title="Link to this heading"></a></h2>
 <p>Just as in FastStats, you can apply a selection based on a table
 different from the one used in your data grid:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">student</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">&quot;Occupation&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;4&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">student</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="s2">"Occupation"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"4"</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">student_policies_datagrid</span> <span class="o">=</span> <span class="n">policies</span><span class="o">.</span><span class="n">datagrid</span><span class="p">(</span><span class="n">columns</span><span class="p">,</span> <span class="n">selection</span><span class="o">=</span><span class="n">student</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">student_policies_datagrid</span><span class="o">.</span><span class="n">to_df</span><span class="p">()</span>
 <span class="go">    Policy Number  Premium Occupation        Cover            Town</span>
